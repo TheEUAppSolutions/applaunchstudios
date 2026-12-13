@@ -215,6 +215,8 @@ for name, (path, title, desc) in PAGES.items():
 
 if DRAFT:
     (OUT / ".nojekyll").write_text("")
+    if not PREFIX:
+        (OUT / "CNAME").write_text(site["domain"] + "\n")
 elif not PREVIEW:
     (OUT / "CNAME").write_text(site["domain"] + "\n")
     (OUT / ".nojekyll").write_text("")
