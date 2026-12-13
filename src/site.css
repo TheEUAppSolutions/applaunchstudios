@@ -145,6 +145,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 /* booking */
 .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
 .cal{width:100%;height:680px;border:0;border-radius:20px;background:var(--card)}
+.cal.mail{height:auto;padding:clamp(40px,6vw,72px) 24px;text-align:center}
+.book .cal.mail p{margin:14px auto 0;font-size:16px}
 .cal.empty{display:grid;place-items:center;height:360px}
 
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px)}

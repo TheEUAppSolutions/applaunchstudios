@@ -20,7 +20,8 @@ docs/                 GENERATED, what gets published. Don't edit by hand.
 ```bash
 python3 build.py --preview   # preview/: missing items marked in yellow
 python3 -m http.server 48732 --directory preview
-python3 build.py             # docs/: refuses while src/site.json has gaps
+python3 build.py --draft     # docs/: to show people before launch. Not in search engines, no privacy or terms yet
+python3 build.py             # docs/: the real one. Refuses while src/site.json has gaps
 ```
 
 - **Palette:** set `palette` in `src/site.json`, run `tools/make_images.py`, then build.

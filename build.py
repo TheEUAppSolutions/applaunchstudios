@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Builds applaunchstudios.com from src/. Standard library only.
 
+  python3 build.py --draft    -> docs/     to show people before launch: no loose ends, hidden from search engines,
+                                          served from draft_url in site.json
   python3 build.py            -> docs/     the site to publish; stops if anything is still missing
   python3 build.py --preview  -> preview/  missing items are marked in yellow (never published)
 """
@@ -10,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 PREVIEW = "--preview" in sys.argv
+DRAFT = "--draft" in sys.argv
 OUT = ROOT / ("preview" if PREVIEW else "docs")
 site = json.loads((SRC / "site.json").read_text())
 data = json.loads((SRC / "content.json").read_text())
@@ -27,7 +30,7 @@ TOKENS = "page card card2 line border ink mute btn onbtn accent panel onpanel hi
 missing = [label for key, label in [
     ("calendly_url", "Calendly link"), ("contact_email", "contact email"),
     ("legal_name", "who runs the site"), ("legal_address", "their address")] if not site[key]]
-if missing and not PREVIEW:
+if missing and not PREVIEW and not DRAFT:
     sys.exit("Not ready to publish. Still missing in src/site.json: " + ", ".join(missing))
 todo = lambda text: f'<mark class="todo">{e(text)}</mark>'
 field = lambda key, label: e(site[key]) if site[key] else todo(label)
@@ -102,6 +105,8 @@ def member(t):
 
 if site["calendly_url"]:
     booking = f'<iframe class="cal" src="{e(site["calendly_url"])}" title="Choose a time for your call" loading="lazy"></iframe>'
+elif DRAFT:
+    booking = f'<div class="cal mail"><a class="btn" href="mailto:{e(site["contact_email"])}?subject=Book%20a%20call">Email us to book</a><p>{e(site["contact_email"])}</p></div>'
 else:
     booking = f'<div class="cal empty">{todo("Calendly goes here")}</div>'
 
@@ -140,9 +145,9 @@ registration = f' {e(site["legal_registration"])}.' if site["legal_registration"
 legal_line = f'{e(site["name"])} is run by {parts["legal_name"]}.{registration} {parts["legal_address"]}'
 parts["footer"] = (f'<footer class="foot"><div class="wrap">{logo}<nav aria-label="Footer">'
                    + "".join(f'<a href="/{h}">{t}</a>' for h, t in links[1:])
-                   + '<a href="/#book">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><span>© 2026 '
+                   + '<a href="/#book">Contact</a>' + ("" if DRAFT else '<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>') + '</nav><span>© 2026 '
                    + e(site["name"]) + "</span>"
-                   + f'<p class="legal">{legal_line}</p></div></footer>')
+                   + ("" if DRAFT else f'<p class="legal">{legal_line}</p>') + "</div></footer>")
 css = (SRC / "site.css").read_text()
 css = f":root{{{palette_css(site['palette'])}}}\n" + css
 if PREVIEW:
@@ -159,11 +164,17 @@ PAGES = {
 }
 
 
+if DRAFT:  # these two need to say who runs the site
+    del PAGES["privacy.html"], PAGES["terms.html"]
+BASE = site["draft_url"].rstrip("/") if DRAFT else f"https://{site['domain']}"
+PREFIX = re.sub(r"^https://[^/]+", "", BASE)
+
+
 def head(path, title, desc):
-    base = f"https://{site['domain']}"
+    base = BASE
     out = ['<!DOCTYPE html>', '<html lang="en">', '<head>', '<meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width, initial-scale=1">', f"<title>{e(title)}</title>"]
-    if PREVIEW or path is None:
+    if PREVIEW or DRAFT or path is None:
         out.append('<meta name="robots" content="noindex">')
     if path:
         out += [f'<meta name="description" content="{e(desc)}">', f'<link rel="canonical" href="{base}{path}">',
@@ -196,13 +207,15 @@ for name, (path, title, desc) in PAGES.items():
         sys.exit(f"{name}: unknown placeholders {left}")
     target = OUT / name if name in ("index.html", "404.html") else OUT / name[:-5] / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text)
+    target.write_text(re.sub(r'((?:src|href|poster)=")/(?!/)', rf"\1{PREFIX}/", text))
     for ref in re.findall(r'(?:src|href|poster|data-src)="(/[^"#?]*)', text):
         f = OUT / ref.lstrip("/")
         if not (f / "index.html" if ref.endswith("/") else f).exists() and name != "404.html" and ref not in ("/privacy/", "/terms/"):
             sys.exit(f"{name}: {ref} does not exist")
 
-if not PREVIEW:
+if DRAFT:
+    (OUT / ".nojekyll").write_text("")
+elif not PREVIEW:
     (OUT / "CNAME").write_text(site["domain"] + "\n")
     (OUT / ".nojekyll").write_text("")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{site['domain']}/sitemap.xml\n")
