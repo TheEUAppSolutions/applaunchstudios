@@ -26,7 +26,7 @@ TOKENS = "page card card2 line border ink mute btn onbtn accent panel onpanel hi
 # ---- what still has to come from a person
 missing = [label for key, label in [
     ("calendly_url", "Calendly link"), ("contact_email", "contact email"),
-    ("legal_name", "legal company name"), ("legal_address", "company address")] if not site[key]]
+    ("legal_name", "who runs the site"), ("legal_address", "their address")] if not site[key]]
 if missing and not PREVIEW:
     sys.exit("Not ready to publish. Still missing in src/site.json: " + ", ".join(missing))
 todo = lambda text: f'<mark class="todo">{e(text)}</mark>'
@@ -125,8 +125,8 @@ parts = {
                   + (" These are the people you’ll work with." if all(t["name"] for t in data["team"]) else ""),
     "booking": booking,
     "faq": "".join(f'<div><dt>{e(q)}</dt><dd>{e(a) if a else todo("Answer to confirm. Hidden until it has one.")}</dd></div>' for q, a in answers),
-    "legal_name": field("legal_name", "legal company name"),
-    "legal_address": field("legal_address", "company address"),
+    "legal_name": field("legal_name", "who runs the site"),
+    "legal_address": field("legal_address", "their address"),
     "contact_link": contact_link,
     "name": e(site["name"]), "domain": e(site["domain"]), "updated": e(site["updated"]),
 }
@@ -134,10 +134,15 @@ logo = f'<a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><r
 parts["header"] = (f'<header class="top"><div class="wrap">{logo}<nav aria-label="Main">'
                    + "".join(f'<a href="/{h}">{t}</a>' for h, t in links)
                    + '</nav><a class="btn small" href="/#book">Book a call</a></div></header>')
+# legal_registration is for a company: "Registered in England and Wales, company number 12345678". UK companies have to
+# show it, with the registered office, on their website. Leave it empty if a person runs the site.
+registration = f' {e(site["legal_registration"])}.' if site["legal_registration"] else ""
+legal_line = f'{e(site["name"])} is run by {parts["legal_name"]}.{registration} {parts["legal_address"]}'
 parts["footer"] = (f'<footer class="foot"><div class="wrap">{logo}<nav aria-label="Footer">'
                    + "".join(f'<a href="/{h}">{t}</a>' for h, t in links[1:])
                    + '<a href="/#book">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav><span>© 2026 '
-                   + e(site["name"]) + "</span></div></footer>")
+                   + e(site["name"]) + "</span>"
+                   + f'<p class="legal">{legal_line}</p></div></footer>')
 css = (SRC / "site.css").read_text()
 css = f":root{{{palette_css(site['palette'])}}}\n" + css
 if PREVIEW:
