@@ -1,0 +1,93 @@
+{{head}}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{header}}
+<main id="main">
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="eyebrow">Creator-led app studio</p>
+    <h1>Turn your audience into monthly income.</h1>
+    <p class="lead">Partner with us to launch a subscription app for your community. We build it and run it. You promote it as the founder.</p>
+    <div class="cta"><a class="btn" href="#book">Book a call</a><a class="btn ghost" href="#calculator">See what you could earn</a></div>
+  </div>
+  <div class="try">
+    <div class="phone" aria-hidden="true"><div class="screen">
+      <div class="p-top"><span>9:41</span><i></i><span class="p-bat"></span></div>
+      <div class="p-cover"><b id="p-init">M</b><span id="p-app">Maya Fit</span></div>
+      <p class="p-h" id="p-h"></p>
+      <ul id="p-list"></ul>
+      <div class="p-sub">Subscribe <b id="p-price">$9.99 a month</b></div>
+    </div></div>
+    <form class="try-form" id="try" autocomplete="off">
+      <label for="try-name">Put your name on it</label>
+      <input id="try-name" type="text" maxlength="12" placeholder="Maya" spellcheck="false">
+      <fieldset><legend>You make videos about</legend><div class="chips" id="try-chips"></div></fieldset>
+      <p class="fine">An example, so you can picture it. We plan the real one with you.</p>
+    </form>
+  </div>
+  <ul class="three">
+    <li><h2>Earn every month</h2><p>Your audience pays a monthly subscription.</p></li>
+    <li><h2>No tech skills needed</h2><p>We build the app and run it for you.</p></li>
+    <li><h2>We earn when you earn</h2><p>We only make money if the app does.</p></li>
+  </ul>
+</section>
+
+<section class="wrap sec" id="apps">
+  <header class="sh"><h2>Apps we’ve built and grown.</h2><p>The same team and playbook we’ll use for your app.</p></header>
+  <div class="wall">{{wall}}</div>
+  <p class="fine">Ratings from the US App Store, {{ratings_checked}}.</p>
+</section>
+
+<section class="wrap sec" id="how">
+  <header class="sh"><h2>We partner up as co-founders.</h2><p>You’re the face of the app. We build it and run it. Here’s who does what.</p></header>
+  <ol class="steps">{{steps}}</ol>
+</section>
+
+<section class="wrap sec" id="ai">
+  <header class="sh"><h2>Why not just build it with AI?</h2><p>You can build an app with AI. Running it every day is the hard part.</p></header>
+  <table class="cmp"><thead><tr><th scope="col"><span class="vh">Task</span></th><th scope="col">On your own with AI</th><th scope="col">With us</th></tr></thead><tbody>{{compare}}</tbody></table>
+</section>
+
+<section class="band" id="calculator"><div class="wrap">
+  <header class="sh"><h2>What could your app earn?</h2><p>Plug in your numbers. Benchmarks are typical for creator apps.</p></header>
+  <div class="calc">
+    <form class="ins" id="sliders" autocomplete="off"></form>
+    <div class="out">
+      <p class="out-l" id="mrr-l">MRR after 12 months</p>
+      <p class="mrr" id="o-mrr" aria-live="polite" aria-labelledby="mrr-l o-mrr">$0</p>
+      <p class="out-s">From your posts alone, before any ads.</p>
+      <div class="bars" id="o-bars" aria-hidden="true"></div>
+      <div class="axis" aria-hidden="true"><span>Month 1</span><span>Month 12</span></div>
+      <dl class="facts">
+        <div><dt>Subscribers after 12 months</dt><dd id="o-subs">0</dd></div>
+        <div><dt>Year one revenue</dt><dd id="o-year">$0</dd></div>
+        <div><dt>New subscribers a month</dt><dd id="o-new">0</dd></div>
+        <div><dt>Monthly views on app posts</dt><dd id="o-reach">0</dd></div>
+        <div><dt>Downloads a month</dt><dd id="o-inst">0</dd></div>
+      </dl>
+      <p class="out-s">After the 15% App Store fee. Your share depends on our deal. An estimate, not a promise.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap sec" id="about">
+  <header class="sh"><h2>The people behind your app</h2><p>{{team_intro}}</p></header>
+  <ul class="team">{{team}}</ul>
+</section>
+
+<section class="wrap sec" id="book">
+  <div class="book">
+    <div><h2>Book a call with us</h2><p>A 30-minute chat. We’ll look at your channel and share a few app ideas.</p></div>
+    {{booking}}
+  </div>
+</section>
+
+<section class="wrap sec" id="faq">
+  <header class="sh"><h2>FAQ</h2></header>
+  <dl class="faq">{{faq}}</dl>
+</section>
+</main>
+{{footer}}
+<script src="/assets/site.js?v={{version}}" defer></script>
+</body>
+</html>

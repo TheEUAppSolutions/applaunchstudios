@@ -1,0 +1,54 @@
+{
+  "_ratings": "US App Store, read with tools/ratings.py. ratings_total is 19 of our apps added up, rounded down.",
+  "ratings_checked": "December 2026",
+  "wall": [
+    {"t":"shot","name":"Chooser","n":"39,145","img":"chooser.webp","w":640,"h":1011,"alt":"Chooser putting five players in turn order","id":1275945156},
+    {"t":"stat","n":"81,000+","l":"App Store ratings","tone":"hi"},
+    {"t":"app","name":"Time Warp Scan","n":"9,878","icon":"time-warp.webp","id":6444313157},
+    {"t":"shot","name":"Flight Seat Maps","video":"seat-maps.mp4","img":"seat-maps.webp","w":404,"h":530,"alt":"Flight routes drawn on a turning globe","id":6824291797},
+    {"t":"app","name":"Radio App","n":"6,720","icon":"radio.webp","id":342606477},
+    {"t":"app","name":"Watch Faces Gallery","n":"5,967","icon":"watch-faces.webp","id":1525049175},
+    {"t":"app","name":"Resume Builder","n":"3,485","icon":"resume.webp","id":1475886222},
+    {"t":"shot","name":"Stem Split","n":"1,521","img":"stem-split.webp","w":640,"h":1302,"alt":"Stem Split showing a song split into vocals, drums, bass and guitar","id":6742150522},
+    {"t":"shot","name":"Triple A HD","n":"4,108","video":"triple-a.mp4","img":"triple-a.webp","w":480,"h":854,"alt":"Blue light moving like smoke in Triple A HD","id":1605491632},
+    {"t":"stat","n":"20+","l":"apps live today","tone":"panel"},
+    {"t":"stat","n":"4.4","l":"average rating out of 5","tone":"card"},
+    {"t":"app","name":"Dynamic Island","n":"3,071","icon":"dynamic-island.webp","id":1615753081}
+  ],
+  "steps": [
+    ["Pick the app idea","We look at your content and audience and suggest a few app ideas.","You join a call, choose the idea, and we agree on revenue share or equity.","About 2 hours"],
+    ["Build the app","We design and build the app for iPhone and Android.","You try it on your phone and tell us what to change.","A few hours a month"],
+    ["Launch the app","We publish it on the App Store and Google Play, and plan your launch posts with you.","You post about the launch on your channels.","You choose how much"],
+    ["Run and grow it","We answer your users, fix bugs, run the ads, make the ad videos and plan your content with you.","You keep posting about the app. The more you push it, the more it grows.","You choose how much"]
+  ],
+  "compare": [
+    ["Building the app","You build it yourself with AI tools.",3,"2 to 6 weeks","We design and build it for you.",1,"Test it on your phone"],
+    ["App Store and Google Play","You deal with reviews and rejections.",3,"1 to 3 weeks, again with every update","We publish it and handle the reviews.",0,"Nothing for you to do"],
+    ["Subscriptions","You set up payments and the paywall.",4,"Weeks of testing to get it right","We set them up and test the pricing.",0,"Nothing for you to do"],
+    ["Customer support","You answer every email and refund request.",3,"1 to 2 hours, every day","We answer your users for you.",0,"Nothing for you to do"],
+    ["Updates and bugs","You fix it every time iOS or Android updates.",3,"A few days, every month","We keep it working.",0,"Nothing for you to do"],
+    ["Ads","You learn how to run ads and manage them.",5,"Months to learn, daily to run","We plan and run the ads.",0,"Nothing for you to do"],
+    ["Content","You figure out what to post.",3,"Hours every week","We help you plan your content.",1,"Plan it together, post when you want"],
+    ["Your time","All of the above, on top of your content.",5,"20+ hours a week","You only post about your app.",1,"As much as you choose"]
+  ],
+  "team": [
+    {"role":"Partnerships","line":"Your main contact.","name":"","photo":""},
+    {"role":"Product and design","line":"Makes it feel great.","name":"","photo":""},
+    {"role":"Engineering","line":"Builds it. Keeps it running.","name":"","photo":""},
+    {"role":"Growth","line":"Runs the ads.","name":"","photo":""},
+    {"role":"Creative","line":"Plans your posts and our creatives.","name":"","photo":""},
+    {"role":"Support","line":"Answers your users, so you don’t.","name":"","photo":""}
+  ],
+  "faq": [
+    ["What do I have to do?","Post about the app and be its founder. We handle the rest."],
+    ["How much time does it take?","Up to you. The more you post about the app, the more it grows."],
+    ["Do I need a big following?","No. Engagement matters more than size."],
+    ["Won’t it feel like an ad?","No. It’s your app, built on what you teach."],
+    ["How long until launch?","Usually 2 to 3 months."],
+    ["Who handles support?","We do, in your app’s voice."],
+    ["How do we partner?","Revenue share or equity, depending on the app and your audience. We agree it together."],
+    ["Who owns the app?","It depends on the deal. With equity, you co-own it."],
+    ["Does it cost me anything?",""],
+    ["What if I want to stop?",""]
+  ]
+}
