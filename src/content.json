@@ -1,49 +1,44 @@
 {
-  "_ratings": "US App Store, read with tools/ratings.py. ratings_total is 19 of our apps added up, rounded down.",
-  "ratings_checked": "December 2026",
-  "wall": [
-    {"t":"shot","name":"Chooser","n":"39,145","img":"chooser.webp","w":640,"h":1011,"alt":"Chooser putting five players in turn order","id":1275945156},
-    {"t":"stat","n":"81,000+","l":"App Store ratings","tone":"hi"},
-    {"t":"app","name":"Time Warp Scan","n":"9,878","icon":"time-warp.webp","id":6444313157},
-    {"t":"shot","name":"Flight Seat Maps","video":"seat-maps.mp4","img":"seat-maps.webp","w":404,"h":530,"alt":"Flight routes drawn on a turning globe","id":6824291797},
-    {"t":"app","name":"Radio App","n":"6,720","icon":"radio.webp","id":342606477},
-    {"t":"app","name":"Watch Faces Gallery","n":"5,967","icon":"watch-faces.webp","id":1525049175},
-    {"t":"app","name":"Resume Builder","n":"3,485","icon":"resume.webp","id":1475886222},
-    {"t":"shot","name":"Stem Split","n":"1,521","img":"stem-split.webp","w":640,"h":1302,"alt":"Stem Split showing a song split into vocals, drums, bass and guitar","id":6742150522},
-    {"t":"shot","name":"Triple A HD","n":"4,108","video":"triple-a.mp4","img":"triple-a.webp","w":480,"h":854,"alt":"Blue light moving like smoke in Triple A HD","id":1605491632},
-    {"t":"stat","n":"20+","l":"apps live today","tone":"panel"},
-    {"t":"stat","n":"4.4","l":"average rating out of 5","tone":"card"},
-    {"t":"app","name":"Dynamic Island","n":"3,071","icon":"dynamic-island.webp","id":1615753081}
+  "_ratings": "US App Store, read with tools/ratings.py in December 2026 (20 apps, rounded down). Languages and categories come from the same listings.",
+  "_stats": "A number with `missing` is one we don't have yet. The site shows `n` and `l`, which are true today; the preview also marks what the design wanted there.",
+  "stats": [
+    {"n":"20+","l":"apps launched"},
+    {"n":"39K+","l":"ratings on Chooser alone","tone":"hi","missing":"cumulative users"},
+    {"n":"47","l":"languages in our biggest app","tone":"dark","missing":"monthly reach"},
+    {"n":"81K+","l":"App Store ratings"},
+    {"n":"10","l":"App Store categories","missing":"industries and niches"},
+    {"n":"4.4","l":"average App Store rating"}
   ],
-  "steps": [
-    ["Pick the app idea","We look at your content and audience and suggest a few app ideas.","You join a call, choose the idea, and we agree on revenue share or equity.","About 2 hours"],
-    ["Build the app","We design and build the app for iPhone and Android.","You try it on your phone and tell us what to change.","A few hours a month"],
-    ["Launch the app","We publish it on the App Store and Google Play, and plan your launch posts with you.","You post about the launch on your channels.","You choose how much"],
-    ["Run and grow it","We answer your users, fix bugs, run the ads, make the ad videos and plan your content with you.","You keep posting about the app. The more you push it, the more it grows.","You choose how much"]
+  "niches": ["Fitness","Cooking","Music","Languages","Personal finance","Parenting","Gaming","Beauty","Travel","Education"],
+  "cases": [
+    {"name":"Stem Split","cat":"AI music","r":"4.5 stars · 1,500+ ratings","id":6742150522,"img":"stem-split.webp","w":640,"h":1302,"bg":"#020914","fit":"low",
+     "d":"Drop in any song and our AI splits it into vocals, drums, bass and more in seconds. Built for musicians, producers and karaoke fans who want to practise, remix or sing along."},
+    {"name":"Chooser","cat":"Party game","r":"4.5 stars · 39,000+ ratings","id":1275945156,"img":"chooser.webp","w":640,"h":1391,"bg":"#FF2E57","fit":"",
+     "d":"The original finger chooser. Everyone puts a finger on the screen and Chooser picks a winner, a team or the turn order. Live since 2017 and played in 47 languages."},
+    {"name":"CV Builder","cat":"Careers","r":"4.6 stars · 3,400+ ratings","id":1475886222,"img":"cv-builder.webp","w":504,"h":1094,"bg":"#FFFFFF","fit":"",
+     "d":"Turns a blank page into a polished CV in minutes, with 20+ templates, AI writing help, LinkedIn import, cover letters and interview practice. One tap exports a PDF."}
   ],
   "compare": [
-    ["Building the app","You build it yourself with AI tools.",3,"2 to 6 weeks","We design and build it for you.",1,"Test it on your phone"],
-    ["App Store and Google Play","You deal with reviews and rejections.",3,"1 to 3 weeks, again with every update","We publish it and handle the reviews.",0,"Nothing for you to do"],
-    ["Subscriptions","You set up payments and the paywall.",4,"Weeks of testing to get it right","We set them up and test the pricing.",0,"Nothing for you to do"],
-    ["Customer support","You answer every email and refund request.",3,"1 to 2 hours, every day","We answer your users for you.",0,"Nothing for you to do"],
-    ["Updates and bugs","You fix it every time iOS or Android updates.",3,"A few days, every month","We keep it working.",0,"Nothing for you to do"],
-    ["Ads","You learn how to run ads and manage them.",5,"Months to learn, daily to run","We plan and run the ads.",0,"Nothing for you to do"],
-    ["Content","You figure out what to post.",3,"Hours every week","We help you plan your content.",1,"Plan it together, post when you want"],
-    ["Your time","All of the above, on top of your content.",5,"20+ hours a week","You only post about your app.",1,"As much as you choose"]
+    ["Building the app","You build it yourself with AI tools. 2 to 6 weeks.","We design and build it. You test it on your phone."],
+    ["App Store and Google Play","Reviews and rejections, again with every update.","We publish it and handle the reviews."],
+    ["Subscriptions","Weeks of testing payments and the paywall.","We set them up and test the pricing."],
+    ["Support and bugs","1 to 2 hours of emails a day, plus fixes after every iOS update.","We answer your users and keep it working."],
+    ["Ads","Months to learn, daily to run.","We plan, make and run the ads."],
+    ["Content","You work out what to post.","We plan your content with you."],
+    ["Your time","20+ hours a week","Only the posts you choose"]
   ],
+  "_team": "photo: a 4:5 file in src/assets/team/. Without one the card shows an initial. Without a name the role is the heading. An empty role is left off.",
   "team": [
-    {"role":"Partnerships","line":"Your main contact.","name":"","photo":""},
-    {"role":"Product and design","line":"Makes it feel great.","name":"","photo":""},
-    {"role":"Engineering","line":"Builds it. Keeps it running.","name":"","photo":""},
-    {"role":"Growth","line":"Runs the ads.","name":"","photo":""},
-    {"role":"Creative","line":"Plans your posts and our creatives.","name":"","photo":""},
-    {"role":"Support","line":"Answers your users, so you don’t.","name":"","photo":""}
+    {"name":"Hardeep","role":"Partnerships · your main contact","photo":""},
+    {"name":"Paul","role":"","photo":""},
+    {"name":"Hazem","role":"","photo":""},
+    {"name":"","role":"Developer","line":"Builds and runs your app","photo":""}
   ],
   "faq": [
     ["What do I have to do?","Post about the app and be its founder. We handle the rest."],
     ["How much time does it take?","Up to you. The more you post about the app, the more it grows."],
     ["Do I need a big following?","No. Engagement matters more than size."],
-    ["Won’t it feel like an ad?","No. It’s your app, built on what you teach."],
+    ["Will it feel like an ad?","No. It’s your app, built on what you already teach."],
     ["How long until launch?","Usually 2 to 3 months."],
     ["Who handles support?","We do, in your app’s voice."],
     ["How do we partner?","Revenue share or equity, depending on the app and your audience. We agree it together."],

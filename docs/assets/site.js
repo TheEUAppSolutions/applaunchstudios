@@ -1,109 +1,146 @@
 const $ = id => document.getElementById(id);
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---- the example app in the hero */
-if ($('try')) {
-  const kinds = {
-    Fitness:   {app: n => `${n} Fit`,    h: 'Today’s workout',  rows: [['Warm up', '4 min'], ['Full body', '18 min'], ['Stretch', '6 min']]},
-    Cooking:   {app: n => `${n} Cooks`,  h: 'Dinner tonight',   rows: [['Lemon chicken', '25 min'], ['Green salad', '10 min'], ['Shopping list', '9 items']]},
-    Music:     {app: n => `${n} Plays`,  h: 'Today’s lesson',   rows: [['Four open chords', '8 min'], ['Strumming', '6 min'], ['Play along', '5 min']]},
-    Languages: {app: n => `${n} Speaks`, h: 'Today’s words',    rows: [['At the café', '12 words'], ['Say it back', '5 min'], ['Quick quiz', '3 min']]},
-  };
-  let kind = 'Fitness';
-  const draw = () => {
-    const name = $('try-name').value.trim() || 'Maya', k = kinds[kind];
-    $('p-init').textContent = [...name][0].toUpperCase();
-    $('p-app').textContent = k.app(name);
-    $('p-h').textContent = k.h;
-    $('p-list').replaceChildren(...k.rows.map(([a, b]) => {
-      const li = document.createElement('li'), s = document.createElement('span');
-      s.textContent = b; li.append(a, s); return li;
-    }));
-    for (const b of $('try-chips').children) b.setAttribute('aria-pressed', b.textContent === kind);
-  };
-  for (const k in kinds) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = k;
-    b.addEventListener('click', () => { kind = k; draw(); });
-    $('try-chips').append(b);
-  }
-  $('try').addEventListener('submit', ev => ev.preventDefault());
-  $('try-name').addEventListener('input', draw);
-  draw();
+/* ---- phone menu: close it after choosing a link or tapping elsewhere */
+for (const menu of document.querySelectorAll('.menu')) {
+  document.addEventListener('click', ev => { if (menu.open && (ev.target.closest('.menu a') || !menu.contains(ev.target))) menu.open = false; });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
 }
 
-/* ---- loops in the app wall: load when near, play while on screen, stay still if motion is reduced */
-{
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const io = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting}) => {
-    if (!isIntersecting || still.matches) return v.pause();
-    if (!v.src) v.src = v.dataset.src;
-    v.play().catch(() => {});
-  }), {rootMargin: '100px'});
-  document.querySelectorAll('video[data-src]').forEach(v => io.observe(v));
+/* ---- our apps: phones on a ring. Turns by itself until someone touches it */
+if ($('stage')) {
+  const phones = [...document.querySelectorAll('.phone')], texts = [...document.querySelectorAll('.case')], tabs = [...document.querySelectorAll('.tabs button')];
+  const n = phones.length, two = x => String(x).padStart(2, '0');
+  const place = (i, at) => { const r = ((i - at) % n + n) % n; return r > n / 2 ? r - n : r; };
+  let at = 0, held = false, over = false, seen = false;
+  function show(to) {
+    const from = at; at = (to + n) % n;
+    phones.forEach((p, i) => {
+      const r = place(i, at), around = Math.abs(r - place(i, from)) > 1;
+      /* the phone that goes round the back fades in on the other side, instead of crossing the front */
+      if (around) { p.classList.add('jump'); p.style.setProperty('--r', r); p.offsetWidth; p.classList.remove('jump'); }
+      p.style.setProperty('--r', r);
+      p.classList.toggle('on', !r);
+      p.classList.toggle('far', Math.abs(r) > 1);
+      p.setAttribute('aria-label', r ? `Show ${p.dataset.name}` : `Open ${p.dataset.name} on the App Store`);
+    });
+    texts.forEach((t, i) => t.classList.toggle('on', i === at));
+    tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === at));
+    $('case-n').textContent = `${two(at + 1)} / ${two(n)}`;
+  }
+  const pick = i => { held = true; show(i); };
+  phones.forEach((p, i) => p.addEventListener('click', () => i === at ? window.open(p.dataset.url, '_blank', 'noopener') : pick(i)));
+  tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+  $('case-prev').addEventListener('click', () => pick(at - 1));
+  $('case-next').addEventListener('click', () => pick(at + 1));
+  const box = $('cases');
+  box.addEventListener('pointerenter', () => { over = true; });
+  box.addEventListener('pointerleave', () => { over = false; });
+  box.addEventListener('focusin', () => { held = true; });
+  /* swipe */
+  let x0 = null;
+  $('stage').addEventListener('touchstart', ev => { x0 = ev.touches[0].clientX; }, {passive: true});
+  $('stage').addEventListener('touchend', ev => {
+    const dx = x0 === null ? 0 : ev.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) pick(at + (dx < 0 ? 1 : -1));
+  });
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }, {threshold: .5}).observe($('stage'));
+  setInterval(() => { if (seen && !held && !over && !still.matches && !document.hidden) show(at + 1); }, 5000);
+  show(0);
+}
+
+/* ---- how it works: pinned while you scroll, if the screen has room. Otherwise it stays a list */
+if ($('track')) {
+  const room = matchMedia('(min-width: 1100px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)');
+  const how = $('how'), track = $('track'), panel = $('how-p'), steps = [...$('steps').children], tabs = [...$('step-tabs').children], n = steps.length;
+  const travel = () => Math.max(1, track.offsetHeight - panel.offsetHeight);
+  const top = () => parseFloat(getComputedStyle(panel).top) || 0;
+  function move() {
+    if (!room.matches) return;
+    const p = Math.min(1, Math.max(0, (top() - track.getBoundingClientRect().top) / travel())), at = Math.min(n - 1, Math.floor(p * n));
+    $('ruler').style.width = Math.max(2, p * 100) + '%';
+    steps.forEach((s, i) => s.classList.toggle('on', i === at));
+    tabs.forEach((t, i) => { t.classList.toggle('done', i < at); i === at ? t.setAttribute('aria-current', 'step') : t.removeAttribute('aria-current'); });
+  }
+  const fit = () => { how.classList.toggle('pin', room.matches); move(); };
+  tabs.forEach((t, i) => t.addEventListener('click', () => scrollTo({top: scrollY + track.getBoundingClientRect().top - top() + travel() * (i + .5) / n, behavior: 'smooth'})));
+  addEventListener('scroll', move, {passive: true});
+  addEventListener('resize', move);
+  room.addEventListener('change', fit);
+  fit();
+  /* pinning makes the page longer, so go back to the part the address asked for */
+  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
 }
 
 /* ---- calculator */
 if ($('sliders')) {
-  const fmt = n => n.toLocaleString('en-US', {maximumFractionDigits: 0}), usd = n => '$' + fmt(n);
-  /* fields with a `bench` can't leave the usual range, so nobody over-estimates */
-  const F = [
-    {k: 'fol',   l: 'Your followers',                 min: 10000, max: 5000000, step: 10000, v: 500000},
-    {k: 'views', l: 'Average views per post',         min: 1000,  max: 3000000, step: 1000,  v: 125000},
-    {k: 'posts', l: 'Posts about the app a month',    min: 1,     max: 20,      step: 1,     v: 4},
-    {k: 'price', l: 'App price a month',              min: 0.99,  max: 29.99,   step: 0.5,   v: 9.99, pre: '$', dec: 2},
-    {k: 'inst',  l: 'Viewers who download',           min: 0.1,   max: 1.5,     step: 0.1,   v: 0.8,  suf: '%', dec: 1, bench: 'Usually 0.5% to 1.5%. Capped at 1.5%.'},
-    {k: 'conv',  l: 'Downloads who subscribe',        min: 0.5,   max: 6,       step: 0.5,   v: 4,    suf: '%', dec: 1, bench: 'Usually 2% to 6%. Capped at 6%.'},
-    {k: 'churn', l: 'Subscribers who cancel a month', min: 8,     max: 20,      step: 1,     v: 10,   suf: '%', bench: 'Usually 8% to 15%. Can’t go below 8%.'},
-  ];
-  const V = Object.fromEntries(F.map(f => [f.k, f.v]));
-  const show = f => f.dec ? V[f.k].toFixed(f.dec).replace(/\.0$/, '') : fmt(V[f.k]);
-  $('sliders').innerHTML = F.map(f => `<div>
-    <div class="slh"><label for="${f.bench ? 'r' : 't'}-${f.k}">${f.l}</label><span class="val">${f.pre || ''}${
-      f.bench ? `<output id="t-${f.k}" for="r-${f.k}">${show(f)}</output>` : `<input id="t-${f.k}" type="text" inputmode="${f.dec ? 'decimal' : 'numeric'}" maxlength="13" value="${show(f)}">`}${f.suf || ''}</span></div>
-    <input id="r-${f.k}" type="range" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.v}"${f.bench ? ` aria-describedby="h-${f.k}"` : ` aria-label="${f.l}"`}>
-    ${f.bench ? `<span class="hint" id="h-${f.k}">${f.bench}</span>` : ''}</div>`).join('');
-
-  const fill = f => { const r = $('r-' + f.k); r.style.setProperty('--f', (r.value - f.min) / (f.max - f.min) * 100 + '%'); };
-  let viewsEdited = false;
-  function set(f, n, from) {
-    V[f.k] = n;
-    if (from !== 'range') $('r-' + f.k).value = n;
-    if (from !== 'text') $('t-' + f.k).value = show(f);
-    fill(f);
-    if (!from) return;
-    if (f.k === 'views') viewsEdited = true;
-    /* until someone sets views themselves, assume a quarter of followers see a post */
-    if (f.k === 'fol' && !viewsEdited) set(F[1], Math.round(V.fol * 0.25 / 1000) * 1000);
-    calc();
-  }
-  function calc() {
-    const net = V.price * 0.85, reach = V.views * V.posts, installs = reach * V.inst / 100, fresh = installs * V.conv / 100;
-    let subs = 0, year = 0; const series = [];
-    for (let m = 0; m < 12; m++) { subs = subs * (1 - V.churn / 100) + fresh; series.push(subs * net); year += subs * net; }
-    $('o-mrr').textContent = usd(series[11]);
-    $('o-mrr').classList.toggle('long', series[11] >= 1e6);
-    $('o-subs').textContent = fmt(subs); $('o-year').textContent = usd(year); $('o-new').textContent = fmt(fresh);
-    $('o-reach').textContent = fmt(reach); $('o-inst').textContent = fmt(installs);
-    const max = Math.max(...series, 1);
-    [...$('o-bars').children].forEach((b, i) => { b.style.height = series[i] / max * 100 + '%'; });
-  }
+  const fmt = n => Math.round(n).toLocaleString('en-US'), usd = n => '$' + fmt(n);
+  const F = {views: fmt, posts: fmt, price: n => '$' + n.toFixed(2), dl: n => n.toFixed(1) + '%', sub: n => n.toFixed(1) + '%'};
+  const KEEP = .9, AFTER_FEE = .85; /* 10% of subscribers cancel a month; Apple keeps 15% */
   $('o-bars').innerHTML = '<i></i>'.repeat(12);
-  $('sliders').addEventListener('submit', ev => ev.preventDefault());
-  for (const f of F) {
-    fill(f);
-    $('r-' + f.k).addEventListener('input', ev => set(f, parseFloat(ev.target.value), 'range'));
-    if (f.bench) continue;
-    const t = $('t-' + f.k);
-    t.addEventListener('input', () => {
-      const n = Math.min(1e9, Math.max(0, parseFloat(t.value.replace(/[^0-9.]/g, '')) || 0));
-      if (!f.dec) { /* live commas, keeping the caret in place */
-        const fromEnd = t.value.length - t.selectionStart;
-        t.value = n ? fmt(Math.floor(n)) : '';
-        const pos = Math.max(0, t.value.length - fromEnd); t.setSelectionRange(pos, pos);
-      }
-      set(f, f.dec ? n : Math.floor(n), 'text');
-    });
-    t.addEventListener('blur', () => { t.value = show(f); });
+  function calc() {
+    const v = {};
+    for (const k in F) {
+      const r = $('r-' + k); v[k] = +r.value;
+      $('t-' + k).textContent = F[k](v[k]);
+      r.style.setProperty('--f', (r.value - r.min) / (r.max - r.min) * 100 + '%');
+    }
+    const installs = v.views * v.posts * v.dl / 100, fresh = installs * v.sub / 100, net = v.price * AFTER_FEE;
+    let subs = 0, year = 0; const hist = [];
+    for (let m = 0; m < 12; m++) { subs = subs * KEEP + fresh; hist.push(subs); year += subs * net; }
+    $('o-mrr').textContent = usd(subs * net);
+    $('o-mrr').classList.toggle('long', subs * net >= 1e6);
+    $('o-subs').textContent = fmt(subs); $('o-year').textContent = usd(year); $('o-inst').textContent = fmt(installs);
+    [...$('o-bars').children].forEach((b, i) => { b.style.height = hist[i] / hist[11] * 100 + '%'; });
   }
+  $('sliders').addEventListener('input', calc);
+  $('sliders').addEventListener('submit', ev => ev.preventDefault());
   calc();
+}
+
+/* ---- choosing a time, until there is a Calendly link. It writes an email: nothing is booked until we answer */
+if ($('cal')) {
+  const cal = $('cal'), now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const say = (d, o) => d.toLocaleDateString('en-GB', o), long = {weekday: 'long', day: 'numeric', month: 'long'};
+  const LAST = 3; let month = 0, day = null, slot = null;
+  const button = (text, on, label) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = text; b.setAttribute('aria-pressed', on);
+    if (label) b.setAttribute('aria-label', label);
+    return b;
+  };
+  function drawMonth() {
+    const first = new Date(today.getFullYear(), today.getMonth() + month, 1), box = $('cal-days');
+    const count = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    $('cal-month').textContent = say(first, {month: 'long', year: 'numeric'});
+    $('cal-prev').disabled = month === 0; $('cal-next').disabled = month === LAST;
+    box.replaceChildren(...Array.from({length: count}, (_, i) => {
+      const d = new Date(first.getFullYear(), first.getMonth(), i + 1), b = button(i + 1, +d === +day, say(d, long));
+      b.disabled = d <= today || d.getDay() % 6 === 0;
+      b.addEventListener('click', () => { day = d; slot = null; drawMonth(); drawDay(); box.children[i].focus(); });
+      return b;
+    }));
+    box.firstChild.style.gridColumnStart = (first.getDay() + 6) % 7 + 1;
+  }
+  function drawDay() {
+    $('cal-day').textContent = day ? say(day, long) : 'Choose a day';
+    $('cal-slots').replaceChildren(...(day ? ['10:00', '11:30', '14:00', '15:30', '17:00'] : []).map((t, i) => {
+      const b = button(t, t === slot);
+      b.addEventListener('click', () => { slot = t; drawDay(); $('cal-slots').children[i].focus(); });
+      return b;
+    }));
+    $('cal-form').hidden = !slot;
+    $('cal-sent').hidden = true;
+  }
+  $('cal-prev').addEventListener('click', () => { month--; drawMonth(); });
+  $('cal-next').addEventListener('click', () => { month++; drawMonth(); });
+  $('cal-form').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const name = $('cal-name').value.trim(), link = $('cal-link').value.trim(), when = `${say(day, {...long, year: 'numeric'})} at ${slot}, UK time`;
+    const body = `Hi,\n\nI’d like to book a call.\n\nTime: ${when}\nMy channel: ${link}\n\n${name}`;
+    $('cal-sent').hidden = false;
+    location.href = `mailto:${cal.dataset.email}?subject=${encodeURIComponent('Book a call: ' + when)}&body=${encodeURIComponent(body)}`;
+  });
+  drawMonth(); drawDay();
+  cal.hidden = false;
 }
