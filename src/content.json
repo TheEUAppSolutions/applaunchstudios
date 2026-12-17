@@ -1,12 +1,13 @@
 {
   "_ratings": "US App Store, read with tools/ratings.py in December 2026 (20 apps, rounded down). Languages and categories come from the same listings.",
   "_stats": "A number with `missing` is one we don't have yet. The site shows `n` and `l`, which are true today; the preview also marks what the design wanted there.",
+  "_reach": "Same 20 apps as the ratings, rounded down, read 17 December 2026. Downloads: first-time App Store downloads since 2021 (no re-downloads or updates). Monthly active users: installs that opened an app in the last 30 days, so someone with two of our apps counts twice.",
   "stats": [
     {"n":"20+","l":"apps launched"},
-    {"n":"39K+","l":"ratings on Chooser alone","tone":"hi","missing":"cumulative users"},
-    {"n":"47","l":"languages in our biggest app","tone":"dark","missing":"monthly reach"},
+    {"n":"8.5M+","l":"downloads","tone":"hi"},
+    {"n":"285K+","l":"monthly active users","tone":"dark"},
     {"n":"81K+","l":"App Store ratings"},
-    {"n":"10","l":"App Store categories","missing":"industries and niches"},
+    {"n":"10","l":"App Store categories"},
     {"n":"4.4","l":"average App Store rating"}
   ],
   "niches": ["Fitness","Cooking","Music","Languages","Personal finance","Parenting","Gaming","Beauty","Travel","Education"],
