@@ -16,7 +16,11 @@
      "d":"Drop in any song and our AI splits it into vocals, drums, bass and more in seconds. Built for musicians, producers and karaoke fans who want to practise, remix or sing along."},
     {"name":"Chooser","cat":"Party game","r":"4.5 stars · 39,000+ ratings","id":1275945156,"img":"chooser.webp","w":640,"h":1391,"bg":"#FF2E57","fit":"",
      "d":"The original finger chooser. Everyone puts a finger on the screen and Chooser picks a winner, a team or the turn order. Live since 2017 and played in 47 languages."},
-    {"name":"CV Builder","cat":"Careers","r":"4.6 stars · 3,400+ ratings","id":1475886222,"img":"cv-builder.webp","w":504,"h":1094,"bg":"#FFFFFF","fit":"",
+    {"name":"SeatGuru","cat":"Travel","r":"New in 2026 · 47 languages","id":6824291797,"img":"seatguru.webp","w":640,"h":1391,"bg":"#F4F8FD","fit":"",
+     "d":"Shows the real cabin of the plane you’re flying on, so you know your seat before you book. Legroom, recline, windows and even which side the sun is on, and it works in the air."},
+    {"name":"Watch Faces","cat":"Personalisation","r":"4.4 stars · 5,900+ ratings","id":1525049175,"img":"watch-faces.webp","w":640,"h":1391,"bg":"#000000","fit":"",
+     "d":"A gallery of Apple Watch faces, from classic dials to painted scenes. Pick one, make it yours and add it in a few taps, with widgets and QR code faces too."},
+    {"name":"CV Builder","cat":"Careers","r":"4.6 stars · 3,400+ ratings","id":1475886222,"img":"cv-builder.webp","w":640,"h":1377,"bg":"#FFFFFF","fit":"",
      "d":"Turns a blank page into a polished CV in minutes, with 20+ templates, AI writing help, LinkedIn import, cover letters and interview practice. One tap exports a PDF."}
   ],
   "compare": [
@@ -28,12 +32,12 @@
     ["Content","You work out what to post.","We plan your content with you."],
     ["Your time","20+ hours a week","Only the posts you choose"]
   ],
-  "_team": "photo: a 4:5 file in src/assets/team/. Without one the card shows an initial. Without a name the role is the heading. An empty role is left off.",
+  "_team": "photo: a 4:5 file in src/assets/team/. Without one the card shows an initial.",
   "team": [
-    {"name":"Hardeep","role":"Partnerships · your main contact","photo":""},
-    {"name":"Paul","role":"","photo":""},
-    {"name":"Hazem","role":"","photo":""},
-    {"name":"","role":"Developer","line":"Builds and runs your app","photo":""}
+    {"name":"Hardeep","role":"Partnerships","line":"Your main contact, from the first call onwards.","photo":""},
+    {"name":"Paul","role":"Marketing","line":"Plans, makes and runs the ads that bring people to your app.","photo":""},
+    {"name":"Hazem","role":"Growth hacker","line":"Tests prices, paywalls and store pages to turn downloads into subscribers.","photo":""},
+    {"name":"Evandro","role":"Developer","line":"Builds your app and keeps it running, from the first version to every update.","photo":""}
   ],
   "faq": [
     ["What do I have to do?","Post about the app and be its founder. We handle the rest."],

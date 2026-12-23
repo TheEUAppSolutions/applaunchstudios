@@ -23,13 +23,14 @@ python3 build.py --draft     # docs/: to show people before launch. Not in searc
 python3 build.py             # docs/: the real one. Refuses while src/site.json has gaps
 ```
 
-- **Numbers:** only ones we can show. The design wanted total users, monthly reach and number of niches; until we have
-  them, a true App Store number stands in and `missing` in `content.json` says which. Replace `n` and `l`, delete `missing`.
+- **Numbers:** only ones we can show. `_reach` in `content.json` says where downloads and monthly users come from. A number
+  with `missing` is a stand-in, marked in the preview.
 - **Team:** `photo` is a 4:5 file in `src/assets/team/`. Without one the card shows an initial.
 - **Booking:** with no `calendly_url`, choosing a time opens an email to us. With one, Calendly takes its place.
 - **FAQ:** a question with an empty answer is left off the published page.
 - **Cases:** add one to `cases`. The screen should be a full iPhone screenshot, about 640 wide. `"fit":"low"` is for one
-  cut off below the status bar. The ring shows the front phone and one on each side.
+  cut off below the status bar. Keep at least five: the row shows two on each
+  side of the front one, running off the edges.
 - **How it works** is pinned while you scroll from 1100 × 660 up. On smaller windows, or with reduced motion, it is a list.
 
 ## Hosting

@@ -43,16 +43,10 @@ def stat(x):
     return f'<div class="stat {x.get("tone", "")}"><b>{e(x["n"])}</b><span>{e(x["l"])} {gap}</span></div>'
 
 
-def ring(i, n):  # where a phone starts on the ring: 0 is the front, -1 left, 1 right
-    return i if i <= n / 2 else i - n
-
-
-def phone(i, c, n):
-    r = ring(i, n)
-    cls = "phone" + (" on" if r == 0 else " far" if abs(r) > 1 else "")
-    label = f'Show {c["name"]}' if r else f'Open {c["name"]} on the App Store'
-    return (f'<button type="button" class="{cls}" style="--r:{r};--bg:{c["bg"]}" data-name="{e(c["name"])}" data-url="{store(c)}" aria-label="{e(label)}">'
-            f'<span><img class="{c["fit"]}" src="/assets/cases/{c["img"]}" width="{c["w"]}" height="{c["h"]}" alt=""></span></button>')
+def phone(i, c):
+    label = f'Show {c["name"]}' if i else f'Open {c["name"]} on the App Store'
+    return (f'<button type="button" class="phone{"" if i else " on"}" style="--bg:{c["bg"]}" data-name="{e(c["name"])}" data-url="{store(c)}" aria-label="{e(label)}">'
+            f'<span><img class="{c["fit"]}" src="/assets/cases/{c["img"]}" width="{c["w"]}" height="{c["h"]}" alt="" draggable="false"></span></button>')
 
 
 def case(i, c):
@@ -65,10 +59,8 @@ def member(t):
     if t["photo"]:
         face = f'<img class="face" src="/assets/team/{e(t["photo"])}" width="640" height="800" alt="" loading="lazy">'
     else:
-        face = f'<div class="face none" aria-hidden="true">{e(t["name"][0]) if t["name"] else STAR}</div>'
-    line = t["role"] if t["name"] else t["line"]
-    text = f"<p>{e(line)}</p>" if line else f'<p>{todo("role")}</p>' if PREVIEW else ""
-    return f'<li>{face}<div><h3>{e(t["name"] or t["role"])}</h3>{text}</div></li>'
+        face = f'<div class="face none" aria-hidden="true">{e(t["name"][0])}</div>'
+    return f'<li>{face}<div><h3>{e(t["name"])}</h3><p class="mono">{e(t["role"])}</p><p>{e(t["line"])}</p></div></li>'
 
 
 ICON = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
@@ -96,7 +88,7 @@ parts = {
     "niches": "".join(f"<li>{e(x)}</li>" for x in data["niches"]),
     "icons": "".join(f'<img src="/assets/icons/{i}.webp" width="144" height="144" alt="">' for i in ("time-warp", "radio", "watch-faces", "resume")),
     "stats": "".join(map(stat, data["stats"])),
-    "phones": "".join(phone(i, c, n) for i, c in enumerate(data["cases"])),
+    "phones": "".join(phone(i, c) for i, c in enumerate(data["cases"])),
     "case_tabs": "".join(f'<button type="button" aria-pressed="{"false" if i else "true"}">{e(c["name"])}</button>' for i, c in enumerate(data["cases"])),
     "cases": "".join(case(i, c) for i, c in enumerate(data["cases"])),
     "case_total": f"{n:02}",

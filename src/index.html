@@ -30,12 +30,12 @@
   <div class="dark cases">
     <div class="mono cases-top"><span>app launch studios</span><span>Library | Cases</span><span id="case-n">01 / {{case_total}}</span></div>
     <div class="stage" id="stage">
-      <div class="ring">{{phones}}</div>
-      <button class="arrow prev" id="case-prev" type="button" aria-label="Previous app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <button class="arrow next" id="case-next" type="button" aria-label="Next app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-      <p class="mono hint">Tap a phone to spin it.<span> Tap the front phone to open it on the App Store.</span></p>
+      {{phones}}
     </div>
-    <div class="tabs">{{case_tabs}}</div>
+    <div class="case-nav">
+      <div class="tabs">{{case_tabs}}</div>
+      <div class="arrows"><button class="arrow" id="case-prev" type="button" aria-label="Previous app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="arrow" id="case-next" type="button" aria-label="Next app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
+    </div>
     <div class="case-list">{{cases}}</div>
   </div>
 </section>

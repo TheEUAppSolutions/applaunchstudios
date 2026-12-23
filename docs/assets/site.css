@@ -81,23 +81,27 @@ h1{max-width:1180px;margin-inline:auto;font-size:clamp(46px,7.6vw,120px);line-he
 #cases{padding-top:72px;scroll-margin-top:14px}
 .cases{padding:20px var(--gut) 44px;overflow:hidden}
 .cases-top{display:flex;justify-content:space-between;gap:12px;color:var(--dim);text-transform:none}
-.stage{position:relative;height:640px;margin-top:20px;perspective:1900px}
-.ring{position:absolute;left:50%;top:60px;width:0;height:0;transform-style:preserve-3d}
-.phone{position:absolute;left:-110px;top:0;width:220px;height:457px;padding:0;border-radius:44px;background:var(--dark3);box-shadow:0 30px 60px rgb(0 0 0/.45);backface-visibility:hidden;
-  transform:rotateY(calc(var(--r)*40deg)) translateZ(360px);opacity:.5;z-index:9;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s}
-.phone.on{opacity:1;z-index:10}
-.phone.far{opacity:0;visibility:hidden}
-.phone.jump{transition:none;opacity:0}
-.phone>span{position:absolute;inset:9px;border-radius:34px;overflow:hidden;background:var(--bg)}
-.phone>span::after{content:"";position:absolute;top:8px;left:50%;width:62px;height:18px;margin-left:-31px;border-radius:12px;background:#000}
-.phone img{position:absolute;left:0;top:0;width:100%;height:auto}
+/* site.js places the phones. Each one carries its own perspective(), so no browser can flatten the row */
+.stage{--w:clamp(212px,20vw,320px);position:relative;height:calc(var(--w)*2.08 + 88px);margin:12px calc(var(--gut)*-1) 0;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag,.stage.drag .phone{cursor:grabbing}
+.stage::before,.stage::after{content:"";position:absolute;z-index:200;top:0;bottom:0;width:13%;pointer-events:none}
+.stage::before{left:0;background:linear-gradient(90deg,var(--dark),rgb(15 15 17/0))}
+.stage::after{right:0;background:linear-gradient(-90deg,var(--dark),rgb(15 15 17/0))}
+.phone{position:absolute;left:50%;top:32px;margin-left:calc(var(--w)/-2);width:var(--w);height:calc(var(--w)*2.08);padding:0;border-radius:calc(var(--w)*.185);background:#26262B;visibility:hidden;
+  box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.16),0 26px 44px rgb(0 0 0/.5)}
+.phone.on,.live .phone{visibility:visible}
+.phone>span{position:absolute;inset:calc(var(--w)*.034);border-radius:calc(var(--w)*.152);overflow:hidden;background:var(--bg)}
+.phone>span::after{content:"";position:absolute;top:calc(var(--w)*.032);left:50%;width:calc(var(--w)*.27);height:calc(var(--w)*.078);margin-left:calc(var(--w)*-.135);border-radius:99px;background:#000}
+.phone::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--dark);opacity:var(--dim,0)}
+.phone:not(.on):hover::after{opacity:calc(var(--dim,0)*.45)}
+.phone img{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none}
 .phone img.low{top:auto;bottom:0}
-.arrow{position:absolute;top:258px;width:52px;height:52px;border-radius:50%;background:var(--dark3);display:grid;place-items:center;padding:0}
+.case-nav{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-top:12px}
+.arrows{display:flex;gap:8px;flex:none}
+.arrow{width:52px;height:52px;border-radius:50%;background:var(--dark3);display:grid;place-items:center;padding:0}
 .arrow:hover{background:var(--acc);color:var(--ink)}
 .arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-.prev{left:0}.next{right:0}
-.hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;background:var(--dark3);border-radius:8px;padding:6px 10px;font-size:11px;color:var(--soft);text-transform:none}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
 .tabs button{border-radius:10px;padding:11px 16px;font-size:15px;min-height:44px;background:var(--dark2);color:var(--soft)}
 .tabs button:hover{background:var(--dark3)}
 .tabs button[aria-pressed=true]{background:var(--acc);color:var(--ink)}
@@ -219,10 +223,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .face{width:100%;aspect-ratio:4/5;border-radius:16px;object-fit:cover;height:auto}
 .face.none{display:grid;place-items:center;background:var(--tile);font-size:clamp(80px,11vw,170px);font-weight:600;letter-spacing:-.06em;line-height:1;color:var(--ink)}
 .team li:nth-child(4n+2) .none{background:var(--acc)}.team li:nth-child(4n+3) .none{background:var(--ink);color:var(--page)}
-.face svg{width:38%}
 .team div:last-child{padding:16px 8px 8px}
 .team h3{font-size:20px;line-height:1.3}
-.team p{color:var(--mute);margin-top:4px;line-height:1.35}
+.team p{color:var(--mute);margin-top:8px;line-height:1.4;text-wrap:pretty}.team p.mono{margin-top:3px;font-size:11px;line-height:1.5}
 
 .close{padding:clamp(40px,6vw,96px) clamp(24px,4vw,64px);display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between}
 .close h2{flex:1 1 640px;font-size:clamp(44px,6.4vw,104px);line-height:.95;letter-spacing:-.05em}
@@ -306,8 +309,6 @@ iframe.cal{height:700px;padding:0}
   .calc{grid-template-columns:minmax(0,1fr)}
   .team{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sec{padding-top:80px}.sec-p{padding-top:80px}
-  .stage{height:690px}.ring{top:68px}
-  .arrow{top:auto;bottom:0}.prev{left:calc(50% - 60px)}.next{right:calc(50% - 60px)}.hint{display:none}
 }
 @media(max-width:700px){
   .hero{padding-top:44px}
@@ -324,6 +325,7 @@ iframe.cal{height:700px;padding:0}
   .big-t{padding:18px 20px 22px}
   .dark{border-radius:26px}.out{border-radius:24px}
   .cases-top span:first-child{display:none}
+  .case-nav{flex-direction:column-reverse;align-items:center}.case-nav .tabs{justify-content:center}
   .case h3{font-size:clamp(44px,15vw,72px)}
   .manifesto{padding-block:88px 40px}
   .steps>li{flex-direction:column;align-items:stretch;gap:26px;padding-block:32px}

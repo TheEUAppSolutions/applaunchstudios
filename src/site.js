@@ -7,46 +7,85 @@ for (const menu of document.querySelectorAll('.menu')) {
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
 }
 
-/* ---- our apps: phones on a ring. Turns by itself until someone touches it */
+/* ---- our apps: an endless row of phones. Moves by itself until someone touches it */
 if ($('stage')) {
-  const phones = [...document.querySelectorAll('.phone')], texts = [...document.querySelectorAll('.case')], tabs = [...document.querySelectorAll('.tabs button')];
-  const n = phones.length, two = x => String(x).padStart(2, '0');
-  const place = (i, at) => { const r = ((i - at) % n + n) % n; return r > n / 2 ? r - n : r; };
-  let at = 0, held = false, over = false, seen = false;
-  function show(to) {
-    const from = at; at = (to + n) % n;
-    phones.forEach((p, i) => {
-      const r = place(i, at), around = Math.abs(r - place(i, from)) > 1;
-      /* the phone that goes round the back fades in on the other side, instead of crossing the front */
-      if (around) { p.classList.add('jump'); p.style.setProperty('--r', r); p.offsetWidth; p.classList.remove('jump'); }
-      p.style.setProperty('--r', r);
-      p.classList.toggle('on', !r);
-      p.classList.toggle('far', Math.abs(r) > 1);
-      p.setAttribute('aria-label', r ? `Show ${p.dataset.name}` : `Open ${p.dataset.name} on the App Store`);
-    });
-    texts.forEach((t, i) => t.classList.toggle('on', i === at));
-    tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === at));
-    $('case-n').textContent = `${two(at + 1)} / ${two(n)}`;
+  const stage = $('stage'), phones = [...document.querySelectorAll('.phone')], texts = [...document.querySelectorAll('.case')], tabs = [...document.querySelectorAll('.tabs button')];
+  const n = phones.length, two = x => String(x).padStart(2, '0'), mod = x => (x % n + n) % n;
+  const away = (i, from) => mod(i - from + n / 2) - n / 2; /* how far phone i is from the front, the short way round */
+  let at = 0, pos = 0, frame = 0, step = 1, held = false, over = false, seen = false;
+  function measure() {
+    const w = phones[0].offsetWidth;
+    /* the second phone out always runs off the edge, so the row looks like it goes on */
+    step = Math.max(w * 1.02, (stage.clientWidth / 2 - w * .12) / 2);
+    stage.classList.add('live'); paint();
   }
-  const pick = i => { held = true; show(i); };
-  phones.forEach((p, i) => p.addEventListener('click', () => i === at ? window.open(p.dataset.url, '_blank', 'noopener') : pick(i)));
+  function paint() {
+    phones.forEach((p, i) => {
+      const r = away(i, pos), d = Math.abs(r), turn = -Math.sign(r) * (Math.min(d, 1) * 13 + Math.max(0, d - 1) * 5);
+      p.style.transform = `translateX(${r * step}px) perspective(1500px) rotateY(${turn}deg) scale(${1 - Math.min(d, 1) * .1 - Math.max(0, d - 1) * .06})`;
+      p.style.zIndex = 100 - Math.round(d * 10);
+      p.style.setProperty('--dim', Math.min(.6, d * .32));
+      p.style.opacity = Math.min(1, Math.max(0, (n / 2 - d) * 2.5)); /* invisible while it goes round the back */
+    });
+  }
+  function glide() {
+    cancelAnimationFrame(frame);
+    if (still.matches) { pos = at; paint(); return; }
+    const from = pos, start = performance.now(), ms = 750;
+    const go = now => {
+      const t = Math.min(1, Math.max(0, (now - start) / ms));
+      pos = from + (at - from) * (1 - (1 - t) ** 4); paint();
+      if (t < 1) frame = requestAnimationFrame(go);
+    };
+    frame = requestAnimationFrame(go);
+  }
+  function show(to) {
+    at = to; const front = mod(at);
+    phones.forEach((p, i) => {
+      p.classList.toggle('on', i === front);
+      p.tabIndex = i === front ? 0 : -1; /* the names below do the same for the keyboard */
+      p.setAttribute('aria-label', i === front ? `Open ${p.dataset.name} on the App Store` : `Show ${p.dataset.name}`);
+    });
+    texts.forEach((t, i) => t.classList.toggle('on', i === front));
+    tabs.forEach((t, i) => t.setAttribute('aria-pressed', i === front));
+    $('case-n').textContent = `${two(front + 1)} / ${two(n)}`;
+    glide();
+  }
+  const pick = i => { held = true; show(at + away(i, at)); };
+  const move = by => { held = true; show(at + by); };
+  /* drag or swipe */
+  let x0 = null, p0 = 0, dragged = false;
+  stage.addEventListener('pointerdown', ev => { if (ev.button || !ev.isPrimary) return; x0 = ev.clientX; p0 = pos; dragged = false; });
+  addEventListener('pointermove', ev => {
+    if (x0 === null || !ev.isPrimary) return;
+    const dx = ev.clientX - x0;
+    if (!dragged && Math.abs(dx) < 6) return;
+    if (!dragged) { dragged = held = true; cancelAnimationFrame(frame); stage.classList.add('drag'); }
+    pos = p0 - dx / step; paint();
+  });
+  const drop = ev => {
+    if (x0 === null || !ev.isPrimary) return;
+    const dx = ev.clientX - x0; x0 = null; stage.classList.remove('drag');
+    if (dragged) show(ev.type === 'pointercancel' || Math.abs(dx) < 40 ? Math.round(pos) : Math.round(pos - Math.sign(dx) * .35));
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  phones.forEach((p, i) => p.addEventListener('click', () => {
+    if (dragged) { dragged = false; return; }
+    i === mod(at) ? window.open(p.dataset.url, '_blank', 'noopener') : pick(i);
+  }));
   tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
-  $('case-prev').addEventListener('click', () => pick(at - 1));
-  $('case-next').addEventListener('click', () => pick(at + 1));
+  $('case-prev').addEventListener('click', () => move(-1));
+  $('case-next').addEventListener('click', () => move(1));
   const box = $('cases');
-  box.addEventListener('pointerenter', () => { over = true; });
+  box.addEventListener('pointerenter', ev => { over = ev.pointerType === 'mouse'; });
   box.addEventListener('pointerleave', () => { over = false; });
   box.addEventListener('focusin', () => { held = true; });
-  /* swipe */
-  let x0 = null;
-  $('stage').addEventListener('touchstart', ev => { x0 = ev.touches[0].clientX; }, {passive: true});
-  $('stage').addEventListener('touchend', ev => {
-    const dx = x0 === null ? 0 : ev.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) pick(at + (dx < 0 ? 1 : -1));
-  });
-  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }, {threshold: .5}).observe($('stage'));
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }, {threshold: .5}).observe(stage);
   setInterval(() => { if (seen && !held && !over && !still.matches && !document.hidden) show(at + 1); }, 5000);
   show(0);
+  /* Safari can get here before the stylesheet does, so measure on every change of size and once all is loaded */
+  const sizes = new ResizeObserver(measure); sizes.observe(stage); sizes.observe(phones[0]);
+  document.readyState === 'complete' ? measure() : addEventListener('load', measure);
 }
 
 /* ---- how it works: pinned while you scroll, if the screen has room. Otherwise it stays a list */
