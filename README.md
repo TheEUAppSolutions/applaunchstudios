@@ -1,19 +1,21 @@
 # applaunchstudios.com
 
-The website for App Launch Studios: creators partner with us to launch subscription apps. Static HTML, CSS and
-JavaScript, one Python build script, no dependencies. The design is the "Homepage redesign" mockup of 16 December 2026.
+The website for App Launch Studios: a short funnel for creators. They pick a niche, sketch an app, see what it could
+earn and book a call. Mostly opened on a phone. Static HTML, CSS and JavaScript, one Python build script, no dependencies.
+
+It replaced the longer home page on 26 December 2026. That page is in the history: `git show 04639f2:src/index.html`.
 
 ```
-src/index.html        the page; privacy.html, terms.html and 404.html beside it
-src/content.json      numbers, niches, cases, comparison, team, FAQ
+src/home/             the home page and its pictures, copied to the root of the site
+src/start.html        /start/, the funnel's first address: forwards to the home page and keeps #photo and the others
+src/404.html, privacy.html, terms.html, pages.css
 src/site.json         Calendly link, contact email, who runs the site
-src/site.css, site.js styles, phones on a ring, pinned steps, calculator, choosing a time
-src/start/            the creator funnel at /start/, a page of its own (see below)
-src/preview.css       the yellow marks, in the preview only
-tools/make_images.py  share image and touch icon
-tools/ratings.py      today's App Store ratings, to update content.json
+src/assets/           share image and touch icon, drawn by tools/make_images.py
+tools/ratings.py      today's App Store ratings of our 20 apps
 docs/                 GENERATED, what gets published. Don't edit by hand.
 ```
+
+`/#photo`, `/#drawing` and `/#english` open a niche directly. `/` lets the visitor choose.
 
 ## Build
 
@@ -24,28 +26,17 @@ python3 build.py --draft     # docs/: to show people before launch. Not in searc
 python3 build.py             # docs/: the real one. Refuses while src/site.json has gaps
 ```
 
-- **Numbers:** only ones we can show. `_reach` in `content.json` says where downloads and monthly users come from. A number
-  with `missing` is a stand-in, marked in the preview.
-- **Team:** `photo` is a 4:5 file in `src/assets/team/`. Without one the card shows an initial.
-- **Booking:** with no `calendly_url`, choosing a time opens an email to us. With one, Calendly takes its place.
-- **FAQ:** a question with an empty answer is left off the published page.
-- **Cases:** add one to `cases`. The screen should be a full iPhone screenshot, about 640 wide. `"fit":"low"` is for one
-  cut off below the status bar. Keep at least five: the row shows two on each
-  side of the front one, running off the edges.
-- **Hiding a section:** put it in an HTML comment in `src/`. Comments never reach the published page.
-- **How it works** is pinned while you scroll from 1100 × 660 up. On smaller windows, or with reduced motion, it is a list.
+## In src/home/index.html
 
-## The creator funnel, /start/
-
-For creators we contact. Mostly opened on a phone. `/start/` lets them choose a niche; `/start/#photo`, `#drawing` and
-`#english` open one directly. It is `noindex` and not linked from the home page.
-
-- **Booking** follows `calendly_url` too. Without it, the button opens an email to us with the time, channel and app
-  details. With it, Calendly is embedded, and the app details are filled into its **second** question. In Calendly, make
-  question 1 "Link to your channel" and question 2 "About your app" (several lines).
+- **Booking** follows `calendly_url` in `site.json`. Without it, the button opens an email to us with the time, channel
+  and app details. With it, Calendly is embedded, and the app details are filled into its **second** question. In
+  Calendly, make question 1 "Link to your channel" and question 2 "About your app" (several lines).
 - **Team photos:** the third slot of each entry in `TEAM`, for example `'team/paul.jpg'`: square, 120 px or more.
 - **Niches, ideas and app revenue:** `NICHES` and `APPS`. The revenue is an estimate from 30 November 2026.
-- **Calculator:** `RATE`. Keep it the same as the calculator in `site.js`.
+- **Calculator:** `RATE`, `START` and `DIALS`.
+- **Our numbers** (20+ apps, 8.5M+ downloads, 285K+ people a month): the same 20 apps, rounded down, read 17 December
+  2026. Downloads are first-time App Store downloads since 2021. Someone with two of our apps counts twice in the monthly
+  number. Refresh them before launch.
 
 ## Hosting
 

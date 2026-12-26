@@ -2,199 +2,388 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>App Launch Studios: turn your audience into monthly income</title>
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Let’s build an app for your audience | App Launch Studios</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="We build and run a subscription app for your community. You’re the founder and the face. We only earn when you earn.">
+<meta name="description" content="Pick a niche, sketch your app and see what it could earn. Takes about two minutes.">
 <link rel="canonical" href="https://applaunchstudios.com/">
-<meta property="og:title" content="App Launch Studios: turn your audience into monthly income">
-<meta property="og:description" content="We build and run a subscription app for your community. You’re the founder and the face. We only earn when you earn.">
+<meta property="og:title" content="Let’s build an app for your audience">
+<meta property="og:description" content="Pick a niche, sketch your app and see what it could earn. Takes about two minutes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://applaunchstudios.com/">
 <meta property="og:image" content="https://applaunchstudios.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F5F3">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=704ed73be2">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "App Launch Studios", "url": "https://applaunchstudios.com/", "description": "We build and run a subscription app for your community. You\u2019re the founder and the face. We only earn when you earn."}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--safe:env(safe-area-inset-bottom,0px);--gap:max(14px,calc(var(--safe) - 8px));--page:#F5F5F3;--ink:#111113;--body:#45454C;--mute:#5E5E66;--edge:#DCDCD7;--tile:#EAEAE6;--dark:#0F0F11;--acc:#2F5BFF;--tint:#E4EBFF;--navy:#0F1734;--sys:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter Tight',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 'Inter Tight',Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3,p,ul,figure,fieldset,legend{margin:0;padding:0;border:0}ul{list-style:none}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.06;text-wrap:balance;outline:0}
+h1{font-size:clamp(32px,4vw,50px)}h2{font-size:clamp(28px,3.1vw,38px)}h3{font-size:20px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+button,input{font:inherit;color:inherit}button,input,a,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;padding:0;background:none}
+img,.ai{display:block}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+.top{display:flex;align-items:center;gap:16px;padding:14px clamp(16px,4vw,48px)}
+.logo{font-weight:600;letter-spacing:-.02em;white-space:nowrap}.logo i{color:var(--acc);font-style:normal}
+.prog{flex:1;display:flex;gap:5px;max-width:340px;margin-left:auto}.prog i{flex:1;height:4px;border-radius:4px;background:var(--edge)}.prog i.on{background:var(--ink)}
+#back{min-height:44px;padding:0 8px;font-size:15px;color:var(--body)}
+main{flex:1;width:100%;max-width:1040px;margin:auto;padding:12px clamp(16px,4vw,48px) 40px;display:grid}
+.step{align-self:center;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lead{margin-top:12px;color:var(--body);font-size:17px;max-width:44em;text-wrap:pretty}.lead b{color:var(--ink);font-weight:600}
+.fine{font-size:14px;color:var(--mute);margin-top:14px}
+.btn{display:inline-block;background:var(--ink);color:#fff;border-radius:12px;padding:12px 22px;font-weight:600;min-height:48px;margin-top:24px}
+@media(hover:hover){.btn:not(:disabled):hover{background:var(--acc);color:#fff}}.btn:disabled{background:var(--tile);color:var(--mute);cursor:not-allowed}
+.txt{width:100%;min-height:52px;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;background:#fff;margin-top:8px}
+
+/* 1 */
+.intro{text-align:center}.intro .lead{margin-inline:auto}.intro h1{max-width:16em;margin-inline:auto}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:0 clamp(8px,2vw,22px);max-width:620px;margin:30px auto 0;align-items:center}
+.eq img,.eq .pic{width:100%;aspect-ratio:1;border-radius:14%;display:block}
+.eq .pic{background:url(wall.svg) center/cover;display:grid;place-items:center;position:relative}
+.eq .pic .ai{width:56%;filter:drop-shadow(0 10px 18px rgb(6 20 80/.4))}
+.eq .pic span{position:absolute;top:13%;right:13%;background:#FF3B30;color:#fff;font:600 clamp(12px,2vw,19px)/1 var(--sys);padding:.45em .6em;border-radius:99px;min-width:1.900em}
+.eq figcaption{font-size:18px;font-weight:600;letter-spacing:-.02em;margin-top:10px;line-height:1.2}
+.eq>span{font-size:clamp(24px,3.400vw,36px);font-weight:500;line-height:1;margin-bottom:1em}
+
+.fan{display:flex;justify-content:center;margin:34px auto 28px}.fan img{width:min(31vw,190px);aspect-ratio:1;border-radius:18%;border:4px solid var(--page);box-shadow:0 12px 26px rgb(17 17 19/.16)}.fan img:nth-child(1){transform:rotate(-7deg) translate(12px,8px)}.fan img:nth-child(2){position:relative;z-index:1}.fan img:nth-child(3){transform:rotate(7deg) translate(-12px,8px)}
+[hidden]{display:none!important}
+/* 2 */
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 10px;margin-top:26px}
+.apps li{position:relative;background:#fff;border-radius:18px;padding:13px;display:grid;grid-template-columns:50px minmax(0,1fr);gap:0 14px;align-items:center}
+.apps img{width:50px;height:50px;border-radius:12px;box-shadow:0 0 0 1px #1111131a}
+.apps small{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.apps strong{font-size:25px;font-weight:600;letter-spacing:-.045em;line-height:1.1;white-space:nowrap}.apps strong i{font:500 14px 'Inter Tight',sans-serif;letter-spacing:0;color:var(--mute);margin-left:4px}
+.new{position:absolute;top:-10px;right:14px;letter-spacing:0;line-height:1.4;background:var(--acc);color:#fff;font-size:13px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.few{margin-top:18px;font-size:19px;font-weight:600;letter-spacing:-.025em;line-height:1.25;text-wrap:balance}
+
+/* 3 */
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.ideas>*{display:flex;align-items:center;gap:16px;text-align:left;background:#fff;border:2px solid transparent;border-radius:18px;padding:15px 18px;line-height:1.4;color:var(--body);font-size:15px;font-weight:400;cursor:pointer}
+@media(hover:hover){.ideas>*:hover{border-color:var(--ink)}}.ideas [aria-pressed=true],.ideas .on{border-color:var(--acc);background:#F1F5FF}
+.ideas b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.25;margin-bottom:2px;white-space:nowrap}
+.ideas>*>span:first-child{flex:1}
+.ideas .mineidea{grid-column:1/-1;cursor:text}.mineidea input{width:100%;border:1.500px solid #B9BAC2;border-radius:10px;background:var(--page);padding:0 13px;min-height:46px;font-size:16px;margin-top:6px;outline:0;color:var(--ink)}.mineidea input::placeholder{color:#5E5E66;opacity:1}.mineidea input:focus{border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px var(--tint)}
+.draft{width:46px;height:46px;border-radius:11px;border:1.500px dashed #9A9A94;display:grid;place-items:center;color:var(--ink)}.draft svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.like{flex:none;display:flex;gap:10px;font-size:13px;color:var(--mute);text-align:center;line-height:1.2}.like img{width:46px;height:46px;border-radius:11px;margin:0 auto 5px;box-shadow:0 0 0 1px #1111131a}
+.grp{margin-top:22px;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}.grp i{margin-left:4px;width:9px;height:9px;border-radius:50%;background:#22A95B;box-shadow:0 0 0 4px #22A95B2e}.grp+.ideas{margin-top:12px}.grp.other{margin-top:26px;padding-top:22px;border-top:1px solid var(--edge)}.grpnote{color:var(--body);font-size:15px;margin-top:3px}.grpnote+.ideas{margin-top:12px}
+.ideas.trio{grid-template-columns:minmax(0,1fr)}@media(min-width:960px){.ideas.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.trio>*{padding:14px}}
+.pic2{width:58px;height:58px;border-radius:14px;flex:none}
+label{font-weight:600}
+
+/* iPhone: everything is in em, so one font-size scales the whole phone */
+.phone{font-size:var(--u,8.900px);position:relative;width:30em;height:62.4em;margin:auto;border-radius:5.200em;padding:.34em;background:linear-gradient(115deg,#8d8f96,#e9eaee 12%,#6d6f76 26%,#b9bbc2 50%,#5d5f66 74%,#dfe0e5 90%,#82848b);box-shadow:0 3em 5em -1em rgb(17 17 19/.42),0 .6em 1.400em rgb(17 17 19/.18);font-family:var(--sys);line-height:1.2;flex:none}
+.phone::before,.phone::after{content:"";position:absolute;width:.32em;border-radius:.2em;background:linear-gradient(90deg,#55575d,#b4b6bd)}
+.phone::before{left:-.27em;top:12em;height:3em;box-shadow:0 5em 0 #83858c,0 10.500em 0 #83858c}.phone::after{right:-.27em;top:17em;height:8em}
+.bez{height:100%;border-radius:4.900em;background:#000;padding:.82em;box-shadow:inset 0 0 0 .1em #2b2c31}
+.scr{position:relative;height:100%;border-radius:4.100em;overflow:hidden;background:url(wall.svg) center/cover;color:#fff}
+.isl{position:absolute;z-index:4;top:1em;left:50%;width:8.600em;height:2.500em;margin-left:-4.300em;border-radius:9em;background:#000}
+.isl::after{content:"";position:absolute;right:.7em;top:.75em;width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3b4f9c,#0b0f22 60%)}
+.stat{position:absolute;z-index:3;top:1.300em;left:0;right:0;display:flex;justify-content:space-between;padding:0 2.200em 0 3em}
+.stat b{font-size:1.500em;font-weight:600;letter-spacing:-.01em}.stat svg{height:1.200em;width:6.800em;fill:currentColor;margin-top:.25em}
+.home{position:absolute;inset:5.600em 1.700em auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.250em 1.350em}
+.home>*{text-align:center;color:#fff}.home img,.home .ai,.dock img{width:100%;aspect-ratio:1;border-radius:23%}.home .ai{border-radius:0}
+.home span{display:block;font-size:1.080em;font-weight:500;margin:.45em -.6em 0;white-space:nowrap;text-shadow:0 .1em .3em rgb(0 20 70/.45)}
+.mine{position:relative;font:inherit;line-height:1.2}
+.mine::before{content:"";position:absolute;left:-.55em;right:-.55em;top:-.55em;aspect-ratio:1;border-radius:27%;background:#ffffff59;box-shadow:0 0 0 .16em #fff}
+.mine .ai{position:relative}.mine span{font-weight:700}
+.dock{position:absolute;left:1em;right:1em;bottom:1em;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.350em;padding:1.150em;border-radius:3.200em;background:linear-gradient(#ffffff5c,#ffffff33);box-shadow:inset 0 0 0 .1em #ffffff73}
+.find{white-space:nowrap;position:absolute;bottom:9.600em;left:50%;transform:translateX(-50%);font-size:1em;font-weight:500;background:#ffffff3d;border-radius:9em;padding:.5em 1.200em;box-shadow:inset 0 0 0 .08em #ffffff66}
+.note{position:absolute;z-index:3;left:.9em;right:.9em;top:4.600em;display:flex;align-items:center;gap:1em;background:#f4f6fbea;color:#111;border-radius:2.200em;padding:1.050em 1.200em;box-shadow:0 1em 2em rgb(0 20 70/.25)}
+.note .ai{width:3.700em;flex:none}.real .note p,.note p{font-size:1.300em;line-height:1.3;color:#111;text-align:left}.note b{display:block;font-weight:600}
+.withnote .home{top:13.500em}
+.app{position:absolute;inset:0;background:#fff;color:#111;padding:5em 1.600em 2em;display:flex;flex-direction:column;gap:1.100em}
+.app h4{margin:0;font-size:2.700em;font-weight:700;letter-spacing:-.025em;display:flex;align-items:center;gap:.35em}.app h4 .ai{width:1.350em;flex:none}
+.app>img{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:2em}
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8em}.looks button{font:500 1.050em var(--sys);color:#3c3c43}.looks img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:1.200em;margin-bottom:.4em}.looks [aria-pressed=true] img{box-shadow:0 0 0 .16em #fff,0 0 0 .42em var(--c)}
+.app li{display:flex;justify-content:space-between;font-size:1.400em;padding:.85em 0;border-bottom:1px solid #3c3c4326}.app li::after{content:"›";color:#a9a9b0}
+.app .cls{font:600 1.450em var(--sys);border-radius:9em;min-height:44px;background:var(--c);color:var(--on);box-shadow:inset 0 0 0 1px #0000001f}
+
+/* 4 */
+.sketch{display:flex;gap:14px;align-items:center;background:var(--tint);border-radius:14px;padding:13px 16px;margin-top:22px;font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.02em}
+.sketch+.btn{margin-top:14px}.sketch small{display:block;font-size:15px;font-weight:400;letter-spacing:0;margin-top:3px}
+fieldset{margin-top:22px}legend{font-weight:600;margin-bottom:10px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sw button,.sw input{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--edge);cursor:pointer;overflow:hidden;padding:0;background:linear-gradient(#ffffff38,#0000001a) var(--c)}
+.sw input{appearance:none;background:conic-gradient(#ff453a,#ffd60a,#30d158,#0a84ff,#bf5af2,#ff453a)}.sw input::-webkit-color-swatch-wrapper{padding:0}.sw input::-webkit-color-swatch{border:0;opacity:0}.sw input::-moz-color-swatch{opacity:0}
+.sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.gl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;max-width:430px}.gl button{padding:3px;border-radius:26%}.gl [aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+
+/* 5 */
+.dial{background:#fff;border-radius:18px;padding:13px 18px 8px;margin-top:10px}
+.dial div{display:flex;justify-content:space-between;align-items:center;gap:14px}.dial label{font-weight:500;color:var(--body);line-height:1.25}
+.dial output{flex:none;font-size:28px;font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.dial input{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:4px 0 0;background:none;cursor:grab;touch-action:pan-y}.dial input:active{cursor:grabbing}
+.dial input::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc)) 0/var(--p) 100% no-repeat,#E7E7E2;box-shadow:inset 0 1px 3px rgb(17 17 19/.16)}
+.dial input::-moz-range-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc)) 0/var(--p) 100% no-repeat,#E7E7E2}
+.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:28px;margin-top:-8px;border-radius:99px;background:linear-gradient(90deg,transparent 16px,#c9c9c4 16px 18px,transparent 18px 21px,#c9c9c4 21px 23px,transparent 23px 26px,#c9c9c4 26px 28px,transparent 28px) center/44px 10px no-repeat,linear-gradient(#fff,#f3f3f0);box-shadow:0 0 0 1px rgb(17 17 19/.1),0 4px 10px rgb(17 17 19/.24)}
+.dial input::-moz-range-thumb{width:40px;height:28px;border:0;border-radius:99px;background:#fff;box-shadow:0 0 0 1px rgb(17 17 19/.1),0 4px 10px rgb(17 17 19/.24)}
+.dial .tip{font-size:14px;color:var(--body);padding-bottom:7px}
+.real{position:relative;background:var(--navy);color:#fff;border-radius:26px;padding:24px 24px 0;overflow:hidden;text-align:center}
+.real strong{display:block;font-size:clamp(44px,5.200vw,60px);font-weight:600;letter-spacing:-.06em;line-height:1;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.real p{text-wrap:balance;color:#C3CBE6;font-size:15px}.crop{height:350px;margin-top:20px;overflow:hidden;padding-top:4px}
+.pair{padding:18px 4px 0}.pair p{margin-top:6px;color:var(--body)}.pair .btn{margin-top:14px}
+
+.earn h2{margin-bottom:20px}
+/* 6 */
+.end{background:#fff;border-radius:22px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-top:18px;overflow:hidden}
+.end h3{font-size:16px;letter-spacing:-.015em}.end p,.end li{font-size:15px;line-height:1.4;color:var(--body)}.end p b{color:var(--ink);font-weight:600}
+.sm>div{padding:16px 24px;border-top:1px solid var(--edge)}.sm>div:first-child{border-top:0}
+.who{display:flex;align-items:center;gap:14px}.who .ai{width:56px;flex:none}.who>div{flex:1}.who h3{font-size:20px;overflow-wrap:anywhere}
+.nums{display:flex;gap:10px 28px;margin-top:12px}.nums b{display:block;font-size:26px;font-weight:600;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}.nums span{font-size:14px;color:var(--mute)}
+.duty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}.duty ul,.team{margin-top:5px}.duty li{padding-left:16px;position:relative}.duty li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.end .team{margin-top:10px}.team li{display:flex;align-items:center;gap:10px;line-height:1.3}.face{width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden;background:var(--tint);object-fit:cover}.face svg{display:block;fill:#9DB0EE}.sm h4{font-size:15px;font-weight:600;color:var(--ink);margin:12px 0 0}.team b{color:var(--ink);font-weight:600}
+.ours{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}.ours span{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--body)}.ours img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px #1111131a}
+.book{padding:20px 24px;background:var(--tint)}.book h3{font-size:22px}.book fieldset,.book .f{margin-top:13px}.book legend,.book label{font-size:15px;margin-bottom:6px}.book .txt{min-height:44px;margin-top:4px;padding:8px 12px;border-color:#C5CEEA}
+.book .chips{gap:6px}.book .chips button{background:#fff;border-color:#C5CEEA;padding:6px 11px;font-size:15px}.book .chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.book .btn{width:100%;margin-top:16px}.book iframe{display:block;width:100%;height:700px;margin-top:14px;border:0;border-radius:14px;background:#fff}#sent b{color:var(--ink);overflow-wrap:anywhere}.book .btn:disabled{background:#CBD5F5;color:#3F4869}.jump{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid var(--edge);border-radius:11px;min-height:44px;padding:9px 15px;font-size:16px}.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.f{margin-top:16px}
+footer a{color:inherit}footer{padding:10px 16px 16px;text-align:center;font-size:13px;color:var(--mute)}
+
+@media(max-width:860px){.two,.end{grid-template-columns:minmax(0,1fr)}.step{align-self:start}.earn .real{order:-1}.earn .crop{height:236px}.lead{font-size:16px}.design{--u:6.200px;gap:0}.design>div:first-child{display:contents}.design h2{order:0}.design .peek{order:2;margin-block:28px 6px}.design .f,.design fieldset,.design .sketch,.design .btn{order:3}}
+@media(max-width:560px){
+ .top{gap:10px}.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.apps li{grid-template-columns:minmax(0,1fr);gap:9px;padding:14px;align-content:start}.apps img{width:44px;height:44px;border-radius:11px}.apps strong{font-size:24px}
+ .sm>div,.book{padding:16px 18px}.jump{display:block;text-align:center;text-decoration:none}.nums{gap:20px}.duty{gap:14px}.ours{gap:24px}.ours span{flex-direction:column;gap:5px;font-size:14px}.ours img{width:44px;height:44px;border-radius:11px}
+ .ideas{grid-template-columns:minmax(0,1fr)}.ideas>*{padding:13px 14px;gap:10px}.like{gap:6px}.like img,.draft{width:42px;height:42px;border-radius:10px}
+ .btn{width:100%}.eq{margin-top:28px}.eq{align-items:start}.eq figcaption{font-size:15px;letter-spacing:-.03em;white-space:nowrap;margin-inline:-6px}.eq>span{margin:1.300em 0 0}.real{padding:20px 16px 0;--u:7.800px}.gl{gap:7px}.dial output{font-size:26px}
+}
+/* Phones: this is how most creators will see it */
+@media(max-width:560px){
+ .wide{display:none}
+ .step{animation:none!important}
+ .top{padding:8px 16px;min-height:56px}#back{margin-left:-8px}
+ main{padding:6px 16px 16px}footer{padding-bottom:calc(80px + var(--gap))}
+ h2{font-size:27px}
+ .btn[data-next],.jump{position:fixed;z-index:9;left:16px;right:16px;bottom:var(--gap);width:auto;margin:0;min-height:54px;font-size:17px;padding:14px 18px}
+ .btn[data-next]:disabled{background:#DADAD5}.jump.off{visibility:hidden}
+ main:has(.btn[data-next],.jump:not(.off))::after{content:"";position:fixed;z-index:8;left:0;right:0;bottom:0;height:calc(68px + var(--gap));background:linear-gradient(#F5F5F300,var(--page) 14px);pointer-events:none}
+ .intro{align-self:center}
+ .apps{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin-top:22px}.apps li{padding:12px 10px 10px;gap:7px;border-radius:15px}.apps img{width:38px;height:38px;border-radius:9px}
+ .apps small{font-size:14px;font-weight:500;color:var(--body)}.apps strong{font-size:22px}.apps strong i{display:block;font-size:13px;margin:2px 0 0}.new{right:6px;top:-9px;font-size:12px;padding:3px 7px}
+ .few{font-size:18px}
+ .ideas{gap:8px;margin-top:16px}.ideas>*{padding:10px 14px}.like{font-size:12px}.ideas .mineidea{align-items:flex-end}
+ .grp{margin-top:16px}.grp+.ideas,.grpnote+.ideas{margin-top:10px}.grp.other{margin-top:18px;padding-top:16px}
+ .design{grid-template-columns:minmax(0,1fr)}
+ .peek{--u:8.400px;position:sticky;top:0;z-index:5;height:234px;overflow:hidden;background:var(--page);border-bottom:1px solid var(--edge);padding-top:10px}.design .peek{margin:0 -16px}
+ .peek:not(.open) .home>:nth-child(n+7){order:2}.peek:not(.open) .home>.mine{order:1}.peek:not(.open) .home>:nth-child(n+8):not(.mine){display:none}
+ .peek:not(.open) .find{bottom:auto;font-size:1.350em;top:16.600em}
+ .peek.open{position:static;height:auto;--u:8.200px;border:0;padding:12px 0 8px}
+ .design .f{margin-top:10px}.design .txt{min-height:48px;margin-top:6px;scroll-margin-top:260px}.design fieldset{margin-top:9px}.design legend{margin-bottom:5px}
+ .sw{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.sw button,.sw input{width:100%;height:auto;aspect-ratio:1;border-width:2px}
+ .gl{gap:5px 8px;max-width:none}.gl button{padding:2px}
+ .sketch{margin-top:16px;font-size:17px;padding:12px 14px}
+ .earn{gap:0}.earn>div:first-child{display:contents}.earn h2{margin-bottom:14px;order:0}.earn .real{order:1;position:sticky;top:8px;z-index:5;align-self:start;--u:8.600px;padding:14px 16px 0;border-radius:20px;box-shadow:0 0 0 8px var(--page),0 14px 20px rgb(17 17 19/.12)}.earn .dial,.earn .pair{order:2}.earn .fine{order:3;margin-top:16px!important}
+ .real>div:first-child{font-size:15px;line-height:1.3}.real strong{font-size:42px;margin:3px 0 4px}.real #sb{font-size:14px;line-height:1.3}.earn .crop{height:104px;margin-top:10px}
+ .earn .dial{margin-top:8px;padding:10px 16px 0}.dial .tip{margin-top:-6px;padding-bottom:9px}.earn .dial:has(#views){margin-top:16px}.dial label{font-size:15px}.dial input{margin-top:0}
+ .end{margin-top:14px;border-radius:18px}.team{grid-template-columns:minmax(0,1fr);gap:9px}.duty{grid-template-columns:repeat(2,minmax(0,1fr))}.nums span{display:block;line-height:1.3;margin-top:2px}
+ .book{scroll-margin-top:12px}.book .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.book .chips button{padding:5px 0;min-height:48px;line-height:1.25}.book .chips span{display:block}
+ .book .txt{min-height:48px}.book .btn{min-height:54px;font-size:17px}
+}
+/* Short phones and landscape: nothing pinned at the top */
+@media(max-width:560px) and (max-height:560px){.peek,.earn .real{position:static}}
+@media(prefers-reduced-motion:no-preference){.step{animation:in .35s ease-out}@keyframes in{from{transform:translateY(12px)}}.mine::before{animation:pulse 1.800s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="pill"><a class="logo" href="/" aria-label="App Launch Studios, home">app <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 9.4 6.6 16 8 9.4 9.4 8 16 6.6 9.4 0 8 6.6 6.6Z" fill="#FF5A1F"/></svg> launch studios</a><nav aria-label="Main"><a href="/#about">About</a><a href="/#cases">Cases</a><a href="/#how">How it works</a><a href="/#calc">Calculator</a><a href="/#faq">FAQ</a></nav><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav aria-label="Menu"><a href="/#about">About</a><a href="/#cases">Cases</a><a href="/#how">How it works</a><a href="/#calc">Calculator</a><a href="/#faq">FAQ</a></nav></details></div><a class="btn" href="/#book">Let’s partner up</a></header>
-<main id="main">
+<header class="top"><button id="back" type="button" hidden>← Back</button><div class="logo">app <i>✦</i> launch studios</div><div class="prog" id="prog" role="img"></div></header>
+<main id="main"></main>
+<footer>© 2026 App Launch Studios</footer>
+<script src="appicon.js?v=6b6392ba57"></script>
+<script>
+{
+/* From src/site.json, filled in by build.py. With a Calendly link the call is booked there; without one it becomes an email to us. */
+const BOOKING={"calendly": "", "email": "info@applaunchstudios.com"};
+/* ---------- Everything that changes per niche lives here ---------- */
+const APPS={Lightroom:['878783582','$2.8M'],Tezza:['1393061654','$1.1M'],VSCO:['588013838','$1.0M'],Prequel:['1325756279','$790K'],WayShot:['6749303003','$586K','Aug 2025'],Esti:['6457366208','$444K'],ism:['1580668065','$181K'],Unscripted:['1438843099','$77K'],CamGuru:['1528976296','$64K'],Halide:['885697368','$57K'],Pecra:['6757448890','$53K','Jan 2026'],Empose:['6799978162','$50K','Aug 2026'],
+  'Simply Draw':['1639875485','$3.3M'],ArtWorkout:['1564657118','$680K'],Procreate:['425073498','$606K'],'AR Drawing':['6448484908','$173K'],Artrace:['6475700817','$54K'],FlipaClip:['1101848914','$110K'],'ibis Paint X':['450722833','$102K'],'Da Vinci Eye':['1120304868','$90K'],Drawsy:['6746871740','$69K','Jun 2025'],'ARtie Lab':['6754274246','$67K','Nov 2025'],ArtCoach:['6756040750','$27K','Dec 2025'],'Magic Poser':['1141755970','$16K'],
+  Learna:['6478287397','$3.2M'],LangLearn:['6744358897','$827K'],Speak:['1286609883','$764K'],Praktika:['1624701477','$242K'],YayTalk:['6743074605','$235K'],BetterSpeak:['6740192624','$140K','Aug 2025'],'ELSA Speak':['1083804886','$105K'],Talko:['6762030901','$102K','Nov 2026'],BoldVoice:['1567841142','$69K'],Loora:['1552708303','$62K'],'Master English':['1543401574','$51K'],Stimuler:['1627501632','$39K']};
+const FEW='These are just a few. Some are big, some are small, and we can compete with them.';
+const SOURCE='Estimated US iPhone revenue a month, from one day of App Store chart data (30 November 2026). These are not our apps.';
+/* One block per niche. The key is also its direct link: #photo, #drawing, #english
+   ideas: name, what it is, apps like it, three things inside the demo app */
+const NICHES={
+ photo:{label:'Photography',note:'Shooting, editing, presets.',you:['you.svg','Illustration of a photographer holding a camera'],
+  hello:'You have the photography audience. Now have the app.',
+  lead:'You already teach people how to shoot and edit. Together, we can turn that into an app your followers pay for every month.',
+  title:'Your audience already pays for photo apps.',what:'28 photo editing and camera apps',total:'$8.9M',value:8.9e6,
+  apps:['Lightroom','Tezza','VSCO','Prequel','WayShot','Esti','ism','Unscripted','CamGuru','Halide','Pecra','Empose'],
+  aside:'Unscripted, Empose and CamGuru are for posing and learning, so they are not part of the 28.',
+  ideas:[['Presets','Your edits in one tap.',['Tezza','WayShot'],[]],['Film camera','A camera with your look.',['ism','Pecra'],['Shoot in your look','Pick a film style','Weekly photo theme']],['Posing','Poses and shot ideas.',['Unscripted','Empose'],['Poses by location','Your shot list','Tips for good light']],['Photo lessons','Short lessons from you.',['CamGuru'],['Five-minute lessons','This week’s challenge','Feedback on your photo']]],
+  icons:['Lens','Aperture','Frame','Sun','Camera','Photo','Filters','Sliders','Sparkle','Film','Lessons','Flash','Pose','Letter'],art:['art.svg','Sample photo of a sunset over mountains']},
+ drawing:{label:'Drawing',note:'Sketching, painting, digital art.',you:['artist.svg','Illustration of an artist with a pencil and a sketchbook'],
+  hello:'You have the drawing audience. Now have the app.',
+  lead:'You already show people how to draw. Together, we can turn that into an app your followers pay for every month.',
+  title:'Your audience already pays for drawing apps.',what:'30 drawing and painting apps',total:'$5.8M',value:5.8e6,
+  apps:['Simply Draw','ArtWorkout','Procreate','AR Drawing','FlipaClip','ibis Paint X','Da Vinci Eye','Drawsy','ARtie Lab','Artrace','ArtCoach','Magic Poser'],aside:'',
+  ideas:[['Drawing lessons','Step by step, from you.',['Simply Draw','ArtWorkout'],['Today’s drawing','Lessons by level','Feedback on your sketch']],['Trace and draw','Your art, traced on paper.',['AR Drawing','Da Vinci Eye'],['Trace with your camera','Your sketches to copy','Finished drawings']],['Brushes','Your brushes and colours.',['Procreate','ibis Paint X'],['Your brush set','Colour palettes','New canvas']],['Pose library','References to draw from.',['Magic Poser'],['Poses by theme','Hands and faces','Timed sketching']]],
+  icons:['Pencil','Brush','Palette','Photo','Frame','Filters','Sliders','Sun','Sparkle','Film','Lessons','Flash','Pose','Letter'],art:['sketch.svg','Sample drawing of a cat with its guide lines']},
+ english:{label:'English pronunciation',note:'Accent, speaking, fluency.',you:['teacher.svg','Illustration of an English teacher speaking into a microphone'],
+  hello:'You have the English learners. Now have the app.',
+  lead:'You already help people sound clear in English. Together, we can turn that into an app your followers pay for every month.',
+  title:'Your audience already pays to speak better English.',what:'10 apps for speaking English',total:'$4.8M',value:4.8e6,
+  apps:['Learna','LangLearn','Speak','Praktika','YayTalk','BetterSpeak','ELSA Speak','Talko','BoldVoice','Loora','Master English','Stimuler'],
+  aside:'Speak and Praktika teach several languages, so they are not part of the 10. Learners outside the US are not counted.',
+  ideas:[['Pronunciation','Fix one sound at a time.',['ELSA Speak'],['Today’s sound','Record and compare','Words you find hard']],['Accent training','Your method, every day.',['BoldVoice'],['Daily accent drill','Rhythm and stress','Your progress']],['Conversation','Practise real situations.',['Learna','Talko'],['Job interview','Ordering food','Small talk']],['Daily lessons','Short lessons from you.',['YayTalk'],['Today’s lesson','Common mistakes','Weekly challenge']]],
+  icons:['Mic','Chat','Wave','Lessons','Sparkle','Pose','Flash','Sun','Frame','Filters','Sliders','Film','Photo','Letter'],art:['speak.svg','Sample practice card for the word thought']}
+};
+const OWN=['Your main feature','Something new every month','Your tips and tutorials'];
+/* views = all views in a month; posts = % of posts that mention the app */
+const START={views:1000000,posts:50,price:14.99};
+const LOOKS=[['Original','none'],['Gold','sepia(.45) saturate(1.9) contrast(1.08)'],['Film','contrast(.8) brightness(1.15) saturate(.7) sepia(.18)'],['Mono','grayscale(1) contrast(1.3)']];
+const RATE={download:.008,subscribe:.04,cancel:.10,store:.15};
+const COLORS=[['Blue','#1F6BFF'],['Teal','#12A594'],['Purple','#8E44EC'],['Green','#22A95B'],['Pink','#F5427E'],['Yellow','#F5B70A'],['Black','#17171A'],['White','#FFFFFF']];
+const DIALS=[['views','Your views a month',100000,10000000,100000],['posts','Posts that mention the app',10,100,10],['price','What would you charge a month?',2.99,24.99,1]];
+const HOME=[['facetime','FaceTime'],['calendar','Calendar'],['photos','Photos'],['camera','Camera'],['mail','Mail'],['notes','Notes'],['reminders','Reminders'],['clock','Clock'],['tv','TV'],['podcasts','Podcasts'],['maps','Maps'],['weather','Weather'],['health','Health'],['wallet','Wallet'],['home','Home'],['findmy','Find My'],['books','Books']];
+/* Direct link: starts at the niche's own intro. Home: they choose first. A niche we have no numbers for goes straight to the calculator. */
+const FULL=['intro','market','idea','design','earn','book'];
+const path=()=>[...(s.direct?[]:['home','niche']),...(s.niche==='other'?['earn','book']:FULL)];
+const N=()=>NICHES[s.niche];
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=n=>Math.round(n).toLocaleString('en-US');
+const pick=k=>({niche:k,idea:-1,own:'',name:'',icon:NICHES[k]?.icons[0]||'Sparkle',look:1,...START});
+const fresh=(k='')=>({v:3,at:k?'intro':'home',direct:!!k,other:'',color:COLORS[0][1],open:false,who:'',link:'',day:'',time:'',...pick(k)});
+let s=fresh();
 
-<section class="hero">
-  <p class="mono eyebrow">Creator-led app studio</p>
-  <h1>Turn your audience into monthly income.</h1>
-  <p class="lead">We build and run a subscription app for your community. You’re the founder and the face. We only earn when you earn.</p>
-  <div class="cta"><a class="btn" href="#book">Let’s partner up</a><a class="btn white" href="#calc">Calculate the potential</a></div>
-  <p class="mono niches-h" id="niches-h">Niches we build in</p>
-  <div class="niches"><div class="marq"><ul aria-labelledby="niches-h"><li><span aria-hidden="true">💪</span>Fitness</li><li><span aria-hidden="true">🍳</span>Cooking</li><li><span aria-hidden="true">🎸</span>Music</li><li><span aria-hidden="true">🌍</span>Languages</li><li><span aria-hidden="true">💰</span>Personal finance</li><li><span aria-hidden="true">👶</span>Parenting</li><li><span aria-hidden="true">🎮</span>Gaming</li><li><span aria-hidden="true">💄</span>Beauty</li><li><span aria-hidden="true">✈️</span>Travel</li><li><span aria-hidden="true">🎓</span>Education</li></ul><ul aria-hidden="true"><li><span aria-hidden="true">💪</span>Fitness</li><li><span aria-hidden="true">🍳</span>Cooking</li><li><span aria-hidden="true">🎸</span>Music</li><li><span aria-hidden="true">🌍</span>Languages</li><li><span aria-hidden="true">💰</span>Personal finance</li><li><span aria-hidden="true">👶</span>Parenting</li><li><span aria-hidden="true">🎮</span>Gaming</li><li><span aria-hidden="true">💄</span>Beauty</li><li><span aria-hidden="true">✈️</span>Travel</li><li><span aria-hidden="true">🎓</span>Education</li></ul></div></div>
-</section>
+function earn(){
+  const add=s.views*s.posts/100*RATE.download*RATE.subscribe;let subs=0;
+  for(let i=0;i<12;i++)subs=subs*(1-RATE.cancel)+add;
+  return{subs,gross:subs*s.price,income:subs*s.price*(1-RATE.store)};
+}
+function days(){
+  const out=[],d=new Date();
+  while(out.length<5){d.setDate(d.getDate()+1);if(d.getDay()%6)out.push(d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}
+  return out;
+}
+/* name, title, photo: put a file path in the third slot to replace the placeholder */
+const TEAM=[['Hardeep','Head of Partnerships',''],['Paul','Marketing Director',''],['Hazem','Chief Executive Officer',''],['Evandro','Chief Technology Officer','']];
+const OURS=[['6742150522','Stem Split'],['1275945156','Chooser'],['1475886222','CV Builder']];
+/* share of the market the app would need, before store fees */
+function share(){
+  const p=earn().gross/N().value*100;
+  return[p<.1?'less than 0.1%':'about '+(p<10?p.toFixed(1):Math.round(p))+'%',p<1?"That's very doable.":p<5?"That's ambitious, and possible.":"That would make it one of the bigger apps."];
+}
+const ideaName=()=>s.idea<0?(s.own.trim()||(s.niche==='other'?s.other.trim():'Your idea')):N().ideas[s.idea][0];
+/* what we want to know before the call */
+const details=()=>[['Niche',s.niche==='other'?s.other.trim():N().label],['App idea',ideaName()],['App name',s.name.trim()||'Not chosen yet'],['Views a month',num(s.views)],['Posts that mention the app',s.posts+'%'],['Price a month','$'+s.price.toFixed(2)],['Estimated monthly income','$'+num(earn().income)]].map(x=>x.join(': ')).join('\n');
+/* Calendly's questions, in this order: 1 link to your channel, 2 about your app */
+const calendly=()=>{const u=new URL(BOOKING.calendly);u.searchParams.set('embed_type','Inline');u.searchParams.set('embed_domain',location.hostname);u.searchParams.set('a2',details());return u.href.replace(/\+/g,'%20')};
+const mail=()=>{const when=`${s.day} at ${s.time}, UK time`;return`mailto:${BOOKING.email}?subject=${encodeURIComponent('Book a call: '+when)}&body=${encodeURIComponent(`Hi,\n\nI'd like to book a call on ${when}.\n\nName: ${s.who.trim()}\nChannel: ${s.link.trim()}\n\n${details()}`)}`};
+const appName=()=>s.name.trim()||'Your app';
+const on=c=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return r*.299+g*.587+b*.114>165?'#111113':'#FFFFFF'};
+const glyph=(k=s.icon)=>appIcon(k,s.color,[...appName()][0].toUpperCase());
+const chips=(name,list)=>`<div class="chips">${list.map(x=>`<button type="button" data-${name}="${esc(x)}" aria-pressed="${x===s[name]}">${esc(x).replace(/^([A-Z][a-z]+),? /,"<span>$1</span> ")}</button>`).join('')}</div>`;
 
-<section class="bento" id="about">
-  <div class="big">
-    <div class="collage">
-      <div><img class="p1" src="/assets/photos/ring-light.webp" width="900" height="600" alt="Creator filming on a phone with a ring light"><div class="icons"><img src="/assets/icons/time-warp.webp" width="144" height="144" alt=""><img src="/assets/icons/radio.webp" width="144" height="144" alt=""><img src="/assets/icons/watch-faces.webp" width="144" height="144" alt=""><img src="/assets/icons/resume.webp" width="144" height="144" alt=""></div></div>
-      <div><img class="p2" src="/assets/photos/city-phone.webp" width="900" height="601" alt="Phone held up to city lights at night"><img class="p3" src="/assets/photos/friends.webp" width="900" height="1350" alt="Friends laughing at a phone"></div>
-      <div><img class="p4" src="/assets/photos/studio.webp" width="900" height="600" alt="Music producer in a studio"><div class="one"><img src="/assets/icons/dynamic-island.webp" width="144" height="144" alt=""></div></div>
-      <a class="bar" href="#cases"><span>applaunchstudios</span><span aria-hidden="true">→</span></a>
-    </div>
-    <div class="big-t"><h2>app launch studios</h2><p>Experts in building and growing subscription apps.</p></div>
-  </div>
-  <div class="stat "><b>20+</b><span>apps launched </span></div><div class="stat hi"><b>8.5M+</b><span>downloads </span></div><div class="stat dark"><b>285K+</b><span>monthly active users </span></div><div class="stat "><b>81K+</b><span>App Store ratings </span></div><div class="stat "><b>10</b><span>App Store categories </span></div><div class="stat "><b>4.4</b><span>average App Store rating </span></div>
-</section>
+/* ---------- iPhone ---------- */
+const stat=`<div class="stat"><b>9:41</b><svg viewBox="0 0 68 12"><rect y="7.500" width="3" height="4.500" rx="1"/><rect x="4.700" y="5" width="3" height="7" rx="1"/><rect x="9.400" y="2.500" width="3" height="9.500" rx="1"/><rect x="14.100" width="3" height="12" rx="1"/><path d="M29.500 2.300c2.700 0 5.100 1 6.900 2.800l1.200-1.300a11.600 11.600 0 0 0-16.200 0l1.200 1.300a9.900 9.900 0 0 1 6.900-2.800Zm0 3.700c1.700 0 3.200.6 4.300 1.700L35 6.400a8 8 0 0 0-11 0l1.200 1.300A6.200 6.200 0 0 1 29.500 6Zm0 3.600-2 1.100 2 2 2-2Z"/><rect x="42.500" y=".5" width="22" height="11" rx="3.500" fill="none" stroke="currentColor" opacity=".45"/><rect x="44" y="2" width="19" height="8" rx="2.200"/><rect x="65.500" y="4" width="1.500" height="4" rx=".7" opacity=".5"/></svg></div><div class="isl"></div>`;
+const home=note=>`${stat}${note?`<div class="note">${glyph()}<p><b>${esc(appName())}</b><span id="nt"></span></p></div>`:''}<div class="home">${HOME.slice(0,note?9:17).map(([f,n])=>`<div><img src="ios/${f}.jpg" alt=""><span>${n}</span></div>`).join('')}${note?`<div class="mine">${glyph()}<span>${esc(appName())}</span></div>`:`<button type="button" class="mine" data-open aria-label="Open ${esc(appName())}">${glyph()}<span>${esc(appName())}</span></button>`}${note?HOME.slice(9,17).map(([f,n])=>`<div><img src="ios/${f}.jpg" alt=""><span>${n}</span></div>`).join(''):''}</div>${note?'':'<div class="find">Tap your app to open it</div>'}<div class="dock">${['phone','safari','messages','music'].map(f=>`<img src="ios/${f}.jpg" alt="">`).join('')}</div>`;
+const inside=()=>`<div class="app" style="--c:${s.color};--on:${on(s.color)}">${stat}<h4>${glyph()}${esc(appName())}</h4><img src="${N().art[0]}" alt="${N().art[1]}" style="filter:${looks()?LOOKS[s.look][1]:'none'}">${looks()?`<div class="looks">${LOOKS.map(([n,f],k)=>`<button type="button" data-look="${k}" aria-pressed="${k===s.look}"><img src="art.svg" alt="" style="filter:${f}">${n}</button>`).join('')}</div>`:`<ul>${(s.idea<0?OWN:N().ideas[s.idea][3]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`}<button type="button" class="cls" data-open>Back to home screen</button></div>`;
+const looks=()=>s.niche==='photo'&&s.idea===0;
+const phone=inner=>`<div class="phone"><div class="bez"><div class="scr" id="scr">${inner}</div></div></div>`;
 
-<section class="pad" id="cases" aria-label="Our apps">
-  <div class="dark cases">
-    <div class="mono cases-top"><span>app launch studios</span><span>Library | Cases</span><span id="case-n">01 / 05</span></div>
-    <div class="stage" id="stage">
-      <button type="button" class="phone on" style="--bg:#020914" data-name="Stem Split" data-url="https://apps.apple.com/app/id6742150522" aria-label="Open Stem Split on the App Store"><span><img class="low" src="/assets/cases/stem-split.webp" width="640" height="1302" alt="" draggable="false"></span></button><button type="button" class="phone" style="--bg:#FF2E57" data-name="Chooser" data-url="https://apps.apple.com/app/id1275945156" aria-label="Show Chooser"><span><img class="" src="/assets/cases/chooser.webp" width="640" height="1391" alt="" draggable="false"></span></button><button type="button" class="phone" style="--bg:#F4F8FD" data-name="SeatGuru" data-url="https://apps.apple.com/app/id6824291797" aria-label="Show SeatGuru"><span><img class="" src="/assets/cases/seatguru.webp" width="640" height="1391" alt="" draggable="false"></span></button><button type="button" class="phone" style="--bg:#000000" data-name="Watch Faces" data-url="https://apps.apple.com/app/id1525049175" aria-label="Show Watch Faces"><span><img class="" src="/assets/cases/watch-faces.webp" width="640" height="1391" alt="" draggable="false"></span></button><button type="button" class="phone" style="--bg:#FFFFFF" data-name="CV Builder" data-url="https://apps.apple.com/app/id1475886222" aria-label="Show CV Builder"><span><img class="" src="/assets/cases/cv-builder.webp" width="640" height="1377" alt="" draggable="false"></span></button>
-    </div>
-    <div class="case-nav">
-      <div class="tabs"><button type="button" aria-pressed="true">Stem Split</button><button type="button" aria-pressed="false">Chooser</button><button type="button" aria-pressed="false">SeatGuru</button><button type="button" aria-pressed="false">Watch Faces</button><button type="button" aria-pressed="false">CV Builder</button></div>
-      <div class="arrows"><button class="arrow" id="case-prev" type="button" aria-label="Previous app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="arrow" id="case-next" type="button" aria-label="Next app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
-    </div>
-    <div class="case-list"><article class="case on"><div><ul class="tags mono"><li>AI music</li><li>4.5 stars · 1,500+ ratings</li></ul><h3>Stem Split</h3></div><div><p>Drop in any song and our AI splits it into vocals, drums, bass and more in seconds. Built for musicians, producers and karaoke fans who want to practise, remix or sing along.</p><div class="cta"><a class="btn white" href="https://apps.apple.com/app/id6742150522">View on the App Store</a><a class="btn grey" href="#book">Build one like this</a></div></div></article><article class="case"><div><ul class="tags mono"><li>Party game</li><li>4.5 stars · 39,000+ ratings</li></ul><h3>Chooser</h3></div><div><p>The original finger chooser. Everyone puts a finger on the screen and Chooser picks a winner, a team or the turn order. Live since 2017 and played in 47 languages.</p><div class="cta"><a class="btn white" href="https://apps.apple.com/app/id1275945156">View on the App Store</a><a class="btn grey" href="#book">Build one like this</a></div></div></article><article class="case"><div><ul class="tags mono"><li>Travel</li><li>New in 2026 · 47 languages</li></ul><h3>SeatGuru</h3></div><div><p>Shows the real cabin of the plane you’re flying on, so you know your seat before you book. Legroom, recline, windows and even which side the sun is on, and it works in the air.</p><div class="cta"><a class="btn white" href="https://apps.apple.com/app/id6824291797">View on the App Store</a><a class="btn grey" href="#book">Build one like this</a></div></div></article><article class="case"><div><ul class="tags mono"><li>Personalisation</li><li>4.4 stars · 5,900+ ratings</li></ul><h3>Watch Faces</h3></div><div><p>A gallery of Apple Watch faces, from classic dials to painted scenes. Pick one, make it yours and add it in a few taps, with widgets and QR code faces too.</p><div class="cta"><a class="btn white" href="https://apps.apple.com/app/id1525049175">View on the App Store</a><a class="btn grey" href="#book">Build one like this</a></div></div></article><article class="case"><div><ul class="tags mono"><li>Careers</li><li>4.6 stars · 3,400+ ratings</li></ul><h3>CV Builder</h3></div><div><p>Turns a blank page into a polished CV in minutes, with 20+ templates, AI writing help, LinkedIn import, cover letters and interview practice. One tap exports a PDF.</p><div class="cta"><a class="btn white" href="https://apps.apple.com/app/id1475886222">View on the App Store</a><a class="btn grey" href="#book">Build one like this</a></div></div></article></div>
-  </div>
-</section>
+const CRED='Takes about two minutes. From the team behind 20+ apps and 8.5M+ downloads.';
+const view={
+ home:()=>`<section class="step intro"><h1 tabindex="-1">Let's build an app for your audience.</h1><p class="lead">You bring the audience and the ideas. We design, build and run the app with you.</p>
+  <div class="fan">${Object.values(NICHES).map(n=>`<img src="${n.you[0]}" alt="${n.you[1]}">`).join('')}</div>
+  <button class="btn" data-next>Get started</button><p class="fine">${CRED}</p></section>`,
+ niche:()=>`<section class="step"><h2 tabindex="-1">What's your niche?</h2><h3 class="grp"><i></i>We're looking for creators in</h3><div class="ideas trio">${Object.entries(NICHES).map(([k,n])=>`<button type="button" data-niche="${k}" aria-pressed="${k===s.niche}"><span><b>${n.label}</b>${n.note}</span><img class="pic2" src="${n.you[0]}" alt=""></button>`).join('')}</div>
+  <h3 class="grp other">In a different niche?</h3><p class="grpnote">We're open to other ideas too. Tell us yours.</p><div class="ideas"><label class="mineidea ${s.niche==='other'?'on':''}" for="other"><span><b>My niche is</b><input id="other" maxlength="40" autocomplete="off" enterkeyhint="go" placeholder="For example, yoga or cooking" value="${esc(s.other)}"></span><span class="like"><span class="draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20ZM14.500 6l3.500 3.500"/></svg></span></span></label></div>
+  <button class="btn" id="go" data-next ${s.niche?'':'disabled'}>Continue</button></section>`,
+ intro:()=>`<section class="step intro"><h1 tabindex="-1">${N().hello}</h1><p class="lead">${N().lead}</p>
+  <div class="eq"><figure><img src="${N().you[0]}" alt="${N().you[1]}"><figcaption>You</figcaption></figure><span>+</span><figure><img src="audience.svg" alt="Illustration of a crowd of smiling followers"><figcaption>Your audience</figcaption></figure><span>=</span><figure><div class="pic">${appIcon(N().icons[0],'#FFFFFF')}<span>12</span></div><figcaption>An app</figcaption></figure></div>
+  <button class="btn" data-next>See what we could build together</button>${s.direct?`<p class="fine">${CRED}</p>`:''}</section>`,
+ market:()=>`<section class="step"><h2 tabindex="-1">${N().title}</h2><p class="lead">${N().what} make about <b>${N().total} a month</b> between them in the US.</p>
+  <ul class="apps">${N().apps.map(n=>[n,...APPS[n]]).map(([n,id,r,w])=>`<li><img src="icons/${id}.jpg" alt=""><div><small>${n}${w?`<span class="new">New ${w}</span>`:''}</small><strong>${r}<i>a month</i></strong></div></li>`).join('')}</ul>
+  <p class="few">${FEW}</p><button class="btn" data-next>Let's find your idea</button><p class="fine">${SOURCE} ${N().aside}</p></section>`,
+ idea:()=>`<section class="step"><h2 tabindex="-1">What would your app do?</h2><p class="lead">Pick the one your followers would use most.</p><div class="ideas">${N().ideas.map(([n,t,l],k)=>`<button type="button" data-idea="${k}" aria-pressed="${k===s.idea}"><span><b>${esc(n)}</b>${esc(t)}</span><span class="like">${l.map(a=>`<span><img src="icons/${APPS[a][0]}.jpg" alt="">${esc(a)}</span>`).join('')}</span></button>`).join('')}<label class="mineidea ${s.own.trim()?'on':''}" for="own"><span><b>Your own idea</b><input id="own" maxlength="80" autocomplete="off" enterkeyhint="go" placeholder="Write it here: an app that…" value="${esc(s.own)}"></span><span class="like"><span><span class="draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20ZM14.500 6l3.500 3.500"/></svg></span></span></span></label></div>
+  <button class="btn" id="go" data-next ${s.idea<0&&!s.own.trim()?'disabled':''}>Picture it on a phone</button></section>`,
+ design:()=>`<section class="step two design"><div><h2 tabindex="-1">You're one call away from building this with us.</h2>
+  <div class="f"><label for="name">What would you call it?</label><input class="txt" id="name" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="Your app" value="${esc(s.name)}"></div>
+  <fieldset><legend>Colour</legend><div class="sw">${COLORS.map(([n,c])=>`<button type="button" data-color="${c}" aria-label="${n}" aria-pressed="${c===s.color}" style="--c:${c}"></button>`).join('')}<input type="color" id="custom" aria-label="Any other colour" title="Any other colour" value="${s.color}"></div></fieldset>
+  <fieldset><legend>Icon</legend><div class="gl" id="gl"></div></fieldset>
+  <div class="sketch"><div>We design the real one with you.<small>This is a quick sketch, so we have something to start from together.</small></div></div>
+  <button class="btn" data-next>See what it could earn</button></div><div class="peek">${phone('')}</div></section>`,
+ earn:()=>`<section class="step two earn"><div><h2 tabindex="-1">Now picture ${esc(s.name.trim()||'your app')} earning every month.</h2>
+  ${DIALS.map(([k,l,a,b,c])=>`<div class="dial"><div><label for="${k}">${l}</label><output id="o-${k}" for="${k}"></output></div><input type="range" id="${k}" min="${a}" max="${b}" step="${c}" value="${s[k]}">${k==='price'?'<p class="tip">We suggest between $14.99 and $22.99.</p>':''}</div>`).join('')}
+  <div class="pair"><h3>We'd design this together. This is just a mock-up.</h3><p>You bring the audience and the ideas. We build and run the app, and we only earn when you earn.</p><button class="btn" data-next>Let's partner up on this</button></div></div>
+  <div class="real"><div>Monthly income by month 12</div><strong id="mrr"></strong><p id="sb"></p><div class="crop">${phone(home(true))}</div></div>
+  <p class="fine" style="grid-column:1/-1;margin:0">An estimate, not a promise. Counts only views on posts that mention the app. Assumes 0.8% of those viewers download, 4% of them subscribe and 10% cancel each month, with a 15% store fee. We agree the split together.</p></section>`,
+ book:()=>{const e=earn();return`<section class="step"><h2 tabindex="-1">Let's build ${esc(s.name.trim()||'it')} together.</h2><div class="end"><div class="sm">
+   <div><div class="who">${glyph()}<div><h3>${esc(s.name.trim()||(N()?ideaName():'Your app'))}</h3>${s.name.trim()||!N()?`<p>${esc(ideaName())}</p>`:''}</div></div>
+    <div class="nums"><div><b>$${num(e.income)}</b><span>a month, after a year</span></div><div><b>${num(e.subs)}</b><span>subscribers at $${s.price.toFixed(2)}</span></div></div><a class="btn jump" href="#book">Book a call</a></div>
+   <div><h3>The market</h3><p>${N()?`You'd compete in a market worth <b>${N().total} a month</b>. You'd need <b>${share()[0]}</b> of it. ${share()[1]}`:`We don't have numbers for <b>${esc(s.other.trim())}</b> here yet. On the call, we'll look at the apps in your niche and share a few ideas for your audience.`}</p></div>
+   <div class="duty"><div><h3>What you do</h3><ul><li>Share your ideas and style</li><li>Try the app before launch</li><li>Post about it</li></ul></div><div><h3>What we do</h3><ul><li>Design and build the app</li><li>Launch it on both app stores</li><li>Run support, updates and ads</li></ul></div></div>
+   <div><h3>Who we are</h3><p>We've launched <b>20+ apps</b> with <b>8.5M+ downloads</b> and <b>285K+ people</b> using them every month.</p><ul class="team">${TEAM.map(([n,t,p])=>`<li>${p?`<img class="face" src="${p}" alt="">`:'<span class="face"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15.500" r="6.500"/><path d="M7 38c0-8 5.500-13 13-13s13 5 13 13z"/></svg></span>'}<span><b>${n}</b><br>${t}</span></li>`).join('')}</ul><h4>Some of our apps</h4><div class="ours">${OURS.map(([id,n])=>`<span><img src="ours/${id}.jpg" alt="">${n}</span>`).join('')}</div></div></div>
+  <div class="book" id="book"><h3>Book a call</h3><p>30 minutes on Google Meet, free.</p>${BOOKING.calendly?`<iframe src="${esc(calendly())}" title="Choose a time for your call"></iframe>`:`<fieldset><legend>Day</legend>${chips('day',days())}</fieldset><fieldset><legend>Time (UK)</legend>${chips('time',['10:00','12:00','15:00','17:00','19:00'])}</fieldset><div class="f"><label for="who">Your name</label><input class="txt" id="who" autocomplete="name" value="${esc(s.who)}"></div><div class="f"><label for="link">Link to your channel</label><input class="txt" id="link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="instagram.com/you" value="${esc(s.link)}"></div><button class="btn" id="bk" data-book></button><p class="fine">This opens an email to us with your app in it. Send it, and we’ll reply to confirm.</p><p class="fine" id="sent" role="status" hidden>No email opened? Write to <b>${esc(BOOKING.email)}</b> with the time you’d like and a link to your channel.</p>`}</div></div><p class="fine">Earnings are an estimate, after store fees and before our split.${N()?` The market is ${N().what}, US iPhone, estimated from one day of App Store chart data (30 November 2026).`:''}</p></section>`}
+};
 
-
-<section class="pad how" id="how">
-  <div class="track" id="track"><div class="dark how-p" id="how-p">
-    <div class="split how-h"><div><p class="mono acc">How it works</p><h2>We partner up as co-founders.</h2></div><p>You’re the face of the app. We build it and run it. <span class="pin-only">Keep scrolling to see who does what.</span></p></div>
-    <ol class="steps" id="steps">
-      <li class="on">
-        <div class="mock" aria-hidden="true"><div><div class="m-top"><span>9:41</span><i></i><span>100%</span></div>
-          <p class="mono">Step 1 · Ideas for you</p><h4>Which app fits your audience?</h4>
-          <div class="m-c"><b>Workout planner</b><i class="m-b hot" style="width:86%"></i><small>86% audience fit</small></div>
-          <div class="m-c"><b>Meal tracker</b><i class="m-b" style="width:64%"></i><small>64% audience fit</small></div>
-          <div class="m-c"><b>Habit coach</b><i class="m-b" style="width:48%"></i><small>48% audience fit</small></div>
-        </div></div>
-        <div class="s-t"><p class="mono">01 / 05</p><h3>Pick the app idea</h3><div class="duo">
-          <div class="we"><h4 class="mono">We do</h4><p>We study your content and audience, then suggest a few app ideas with real demand.</p></div>
-          <div class="you"><h4 class="mono">You do</h4><p>Join a call, choose the idea, and agree revenue share or equity with us.</p><span>About 2 hours</span></div></div></div>
-      </li>
-      <li>
-        <div class="mock" aria-hidden="true"><div><div class="m-top"><span>9:41</span><i></i><span>100%</span></div>
-          <p class="mono">Step 2 · Build</p><h4>Your app, taking shape</h4>
-          <div class="m-c m-l"><span>✓ Brand and design</span><span>✓ iPhone app</span><span>✓ Android app</span><small>○ Subscriptions</small></div>
-          <div class="m-c m-k">New test build ready. Try it on your phone.</div>
-        </div></div>
-        <div class="s-t"><p class="mono">02 / 05</p><h3>Build the app</h3><div class="duo">
-          <div class="we"><h4 class="mono">We do</h4><p>We design and build the app for iPhone and Android, with your name on it.</p></div>
-          <div class="you"><h4 class="mono">You do</h4><p>Try test builds on your phone and tell us what to change.</p><span>A few hours a month</span></div></div></div>
-      </li>
-      <li>
-        <div class="mock" aria-hidden="true"><div><div class="m-top"><span>9:41</span><i></i><span>100%</span></div>
-          <p class="mono">Step 3 · Launch</p>
-          <div class="m-c m-app"><i></i><div><b>Your App</b><small>Health and fitness</small></div></div>
-          <div class="m-c m-k m-live">Now live</div>
-          <div class="m-c">Launch posts scheduled<small>Reel · Story · Pinned post</small></div>
-        </div></div>
-        <div class="s-t"><p class="mono">03 / 05</p><h3>Launch the app</h3><div class="duo">
-          <div class="we"><h4 class="mono">We do</h4><p>We publish it on the App Store and Google Play, and plan your launch posts with you.</p></div>
-          <div class="you"><h4 class="mono">You do</h4><p>Post about the launch on your channels.</p><span>You choose how much</span></div></div></div>
-      </li>
-      <li>
-        <div class="mock" aria-hidden="true"><div><div class="m-top"><span>9:41</span><i></i><span>100%</span></div>
-          <p class="mono">Step 4 · Iterate</p><h4>Paywall test</h4>
-          <div class="m-c"><b>Version A</b><i class="m-b dim" style="width:52%"></i><small>3.1% start a trial</small></div>
-          <div class="m-c"><b>Version B ✓</b><i class="m-b hot" style="width:78%"></i><small>4.6% start a trial</small></div>
-          <div class="m-c m-k">Update 1.3 is live. Top request from your followers: dark mode.</div>
-        </div></div>
-        <div class="s-t"><p class="mono">04 / 05</p><h3>Test and improve it</h3><div class="duo">
-          <div class="we"><h4 class="mono">We do</h4><p>We read the reviews and the numbers, test new paywalls, prices and features, and ship an update every few weeks.</p></div>
-          <div class="you"><h4 class="mono">You do</h4><p>Tell us what your followers ask for in comments and DMs, and sign off on new features.</p><span>About 1 hour a month</span></div></div></div>
-      </li>
-      <li>
-        <div class="mock" aria-hidden="true"><div><div class="m-top"><span>9:41</span><i></i><span>100%</span></div>
-          <p class="mono">Step 5 · Grow</p><p class="m-s">Monthly recurring revenue</p>
-          <div class="m-bars"><i style="height:18%"></i><i style="height:28%"></i><i style="height:40%"></i><i style="height:52%"></i><i style="height:66%"></i><i class="hot" style="height:80%"></i><i class="hot" style="height:96%"></i></div>
-          <div class="m-c"><small>Ads running · Support handled · Bugs fixed</small></div>
-        </div></div>
-        <div class="s-t"><p class="mono">05 / 05</p><h3>Run and grow it</h3><div class="duo">
-          <div class="we"><h4 class="mono">We do</h4><p>We answer your users, fix bugs, run the ads, make the ad videos and plan content with you.</p></div>
-          <div class="you"><h4 class="mono">You do</h4><p>Keep posting about the app. The more you push it, the more it grows.</p><span>You choose how much</span></div></div></div>
-      </li>
-    </ol>
-    <div class="pin-only">
-      <div class="ruler" aria-hidden="true"><i id="ruler"></i></div>
-      <div class="step-tabs" id="step-tabs"><button type="button"><span class="mono">01</span>Pick the idea</button><button type="button"><span class="mono">02</span>Build</button><button type="button"><span class="mono">03</span>Launch</button><button type="button"><span class="mono">04</span>Iterate</button><button type="button"><span class="mono">05</span>Grow</button></div>
-    </div>
-  </div></div>
-</section>
-
-<section class="sec" id="ai">
-  <div class="split"><h2>Why not just build it with AI?</h2><p>You can build an app with AI. Running it every day is the hard part.</p></div>
-  <table class="cmp"><thead><tr><th scope="col" class="mono">Task</th><th scope="col" class="mono">On your own with AI</th><th scope="col" class="mono">With us</th></tr></thead><tbody><tr><th scope="row">Building the app</th><td data-l="On your own with AI">You build it yourself with AI tools. 2 to 6 weeks.</td><td data-l="With us">We design and build it. You test it on your phone.</td></tr><tr><th scope="row">App Store and Google Play</th><td data-l="On your own with AI">Reviews and rejections, again with every update.</td><td data-l="With us">We publish it and handle the reviews.</td></tr><tr><th scope="row">Subscriptions</th><td data-l="On your own with AI">Weeks of testing payments and the paywall.</td><td data-l="With us">We set them up and test the pricing.</td></tr><tr><th scope="row">Support and bugs</th><td data-l="On your own with AI">1 to 2 hours of emails a day, plus fixes after every iOS update.</td><td data-l="With us">We answer your users and keep it working.</td></tr><tr><th scope="row">Ads</th><td data-l="On your own with AI">Months to learn, daily to run.</td><td data-l="With us">We plan, make and run the ads.</td></tr><tr><th scope="row">Content</th><td data-l="On your own with AI">You work out what to post.</td><td data-l="With us">We plan your content with you.</td></tr><tr><th scope="row">Your time</th><td data-l="On your own with AI">20+ hours a week</td><td data-l="With us">Only the posts you choose</td></tr></tbody></table>
-</section>
-
-<section class="sec" id="calc">
-  <h2>What could your app earn?</h2>
-  <p class="sub">Drag the sliders. Benchmarks are typical for creator apps.</p>
-  <div class="calc">
-    <form class="card ins" id="sliders" autocomplete="off">
-      <label><span>Average views per post<output id="t-views">125,000</output></span><input id="r-views" type="range" min="10000" max="1000000" step="5000" value="125000"></label>
-      <label><span>Posts about the app a month<output id="t-posts">4</output></span><input id="r-posts" type="range" min="1" max="20" step="1" value="4"></label>
-      <label><span>App price a month<output id="t-price">$9.99</output></span><input id="r-price" type="range" min="2.99" max="19.99" step="1" value="9.99"></label>
-      <label><span>Viewers who download<output id="t-dl">0.8%</output></span><input id="r-dl" type="range" min="0.5" max="1.5" step="0.1" value="0.8"></label>
-      <label><span>Downloads who subscribe<output id="t-sub">4.0%</output></span><input id="r-sub" type="range" min="2" max="6" step="0.5" value="4"></label>
-      <p class="fine">10% of subscribers cancel each month.</p>
-    </form>
-    <div class="dark out">
-      <h3 class="mono" id="mrr-l">Monthly income after 12 months</h3>
-      <p class="mrr" id="o-mrr" aria-live="polite">$9,749</p>
-      <p class="out-s">From your posts alone, before any ads.</p>
-      <div class="bars" id="o-bars" aria-hidden="true"></div>
-      <dl><div><dd id="o-subs">1,148</dd><dt>subscribers</dt></div><div><dd id="o-year">$75,294</dd><dt>year one revenue</dt></div><div><dd id="o-inst">4,000</dd><dt>downloads a month</dt></div></dl>
-      <p class="fine">After the 15% App Store fee. Your share depends on our deal. An estimate, not a promise.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="team">
-  <h2>The people behind your app.</h2>
-  <p class="sub">We’ve been building and growing our own apps for years. These are the people you’ll work with.</p>
-  <ul class="team"><li><div class="face none" aria-hidden="true">H</div><div><h3>Hardeep</h3><p class="mono">Head of Partnerships</p><p>Your main contact, from the first call onwards.</p></div></li><li><div class="face none" aria-hidden="true">P</div><div><h3>Paul</h3><p class="mono">Marketing Director</p><p>Plans, makes and runs the ads that bring people to your app.</p></div></li><li><div class="face none" aria-hidden="true">H</div><div><h3>Hazem</h3><p class="mono">Chief Executive Officer</p><p>Leads the studio and makes sure your app earns. We only earn when you do.</p></div></li><li><div class="face none" aria-hidden="true">E</div><div><h3>Evandro</h3><p class="mono">Chief Technology Officer</p><p>Builds your app and keeps it running, from the first version to every update.</p></div></li></ul>
-</section>
-
-<section class="pad sec-p">
-  <div class="dark close">
-    <h2>Let’s turn your audience into a <span class="acc">scalable business.</span></h2>
-    <div><p>Bring us your idea. We’ll bring it to life, build it and scale it with you.</p><a class="btn hot" href="#book">Pick a time below ↓</a></div>
-  </div>
-</section>
-
-<section class="pad sec-p" id="book">
-  <div class="book">
-    <div class="book-t">
-      <p class="mono">Book a call</p>
-      <h2>Pick a time that suits you.</h2>
-      <p>A 30-minute video call. We’ll look at your channel together and share a few app ideas made for your audience.</p>
-      <ul><li>30 minutes, on Google Meet</li><li>No preparation needed</li><li>No cost, no commitment</li></ul>
-      <p class="mono">Or email</p>
-      <a href="mailto:info@applaunchstudios.com">info@applaunchstudios.com</a>
-    </div>
-    <div class="cal" id="cal" data-email="info@applaunchstudios.com" hidden><div class="cal-g">
-<div class="cal-m"><div class="cal-h"><button type="button" id="cal-prev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><b id="cal-month" aria-live="polite"></b><button type="button" id="cal-next" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
-<div class="cal-w mono" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-<div class="cal-d" id="cal-days"></div><p class="fine">Times shown in UK time.</p></div>
-<div class="cal-s"><b id="cal-day" aria-live="polite"></b><div class="slots" id="cal-slots"></div>
-<form class="cal-f" id="cal-form" hidden><label>Your name<input id="cal-name" type="text" autocomplete="name" required></label><label>Link to your channel<input id="cal-link" type="text" inputmode="url" autocapitalize="none" spellcheck="false" required></label>
-<button class="btn hot" type="submit">Ask for this time</button><p class="fine">This opens an email to us. We’ll reply to confirm.</p><p class="fine" id="cal-sent" role="status" hidden>No email opened? Write to info@applaunchstudios.com.</p></form></div>
-</div></div>
-  </div>
-</section>
-
-<section class="sec faq" id="faq">
-  <h2>FAQ</h2>
-  <div><details name="faq" open><summary>What do I have to do?</summary><p>Post about the app and be its founder. We handle the rest.</p></details><details name="faq"><summary>How much time does it take?</summary><p>Up to you. The more you post about the app, the more it grows.</p></details><details name="faq"><summary>Do I need a big following?</summary><p>No. Engagement matters more than size.</p></details><details name="faq"><summary>Will it feel like an ad?</summary><p>No. It’s your app, built on what you already teach.</p></details><details name="faq"><summary>How long until launch?</summary><p>Usually 2 to 3 months.</p></details><details name="faq"><summary>Who handles support?</summary><p>We do, in your app’s voice.</p></details><details name="faq"><summary>How do we partner?</summary><p>Revenue share or equity, depending on the app and your audience. We agree it together.</p></details><details name="faq"><summary>Who owns the app?</summary><p>It depends on the deal. With equity, you co-own it.</p></details></div>
-</section>
-</main>
-<footer class="dark foot"><div><nav aria-label="Footer"><a href="/#how">How it works</a><a href="/#calc">Calculator</a><a href="/#faq">FAQ</a><a href="/#book">Let’s partner up</a></nav><span class="mono">© 2026 App Launch Studios</span></div><div class="word" aria-hidden="true">app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0 9.4 6.6 16 8 9.4 9.4 8 16 6.6 9.4 0 8 6.6 6.6Z" fill="#FF5A1F"/></svg>launch</div></footer>
-<script src="/assets/site.js?v=704ed73be2" defer></script>
+function paintIcons(){$('#gl').innerHTML=N().icons.map(k=>`<button type="button" data-icon="${k}" aria-label="${k} icon" aria-pressed="${k===s.icon}">${glyph(k)}</button>`).join('')}
+function paint(){
+  if(s.at==='design'){$('#scr').innerHTML=s.open?inside():home(false);$('.peek').classList.toggle('open',s.open)}
+  if($('#bk')){const ok=s.day&&s.time&&s.who.trim()&&s.link.trim();$('#bk').disabled=!ok;$('#bk').textContent=ok?`Ask for ${s.day}, ${s.time}`:!(s.day&&s.time)?'Pick a day and time':'Add your name and channel'}
+  if($('#mrr')){const e=earn();
+    $('#o-views').textContent=num(s.views);$('#o-posts').textContent=s.posts+'%';$('#o-price').textContent='$'+s.price.toFixed(2);
+    for(const[k,,a,b]of DIALS)$('#'+k).style.setProperty('--p',`calc(20px + (100% - 40px) * ${(s[k]-a)/(b-a)})`);
+    $('#mrr').textContent='$'+num(e.income);$('#sb').innerHTML=`From ${num(e.subs)} subscribers, <span class="wide">after store fees and </span>before our split`;$('#nt').textContent=`$${num(e.income/30)} earned today`}
+}
+let seen;
+function draw(move){
+  seen?.disconnect();
+  $('#main').innerHTML=view[s.at]();
+  const steps=path().filter(x=>x!=='home'),k=steps.indexOf(s.at);
+  $('#back').hidden=!path().indexOf(s.at);
+  $('#prog').hidden=k<0;
+  $('#prog').innerHTML=steps.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');
+  $('#prog').setAttribute('aria-label',`Step ${k+1} of ${steps.length}`);
+  if($('#gl'))paintIcons();
+  if(s.at==='earn')$('#scr').classList.add('withnote');
+  paint();
+  if($('.jump')){seen=new IntersectionObserver(([x])=>$('.jump')?.classList.toggle('off',x.isIntersecting||x.boundingClientRect.top<0),{rootMargin:'0px 0px -120px'});seen.observe($('#book'))}
+  if(move){scrollTo(0,0);$('#main h1,#main h2').focus({preventScroll:true})}
+}
+const press=(k,v)=>document.querySelectorAll(`[data-${k}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===String(v)));
+const go=d=>{const p=path();s.at=p[p.indexOf(s.at)+d];s.open=false;draw(true)};
+/* a different niche clears the idea, name and icon chosen for the last one */
+const choose=k=>{if(k!==s.niche)Object.assign(s,pick(k));press('niche',k);$('.mineidea').classList.toggle('on',k==='other');$('#go').disabled=!k};
+$('#back').addEventListener('click',()=>go(-1));
+$('#main').addEventListener('click',e=>{if(e.target.closest('.jump')){e.preventDefault();$('#book').scrollIntoView({behavior:'smooth'})}});
+$('#main').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('next'in d)go(1);
+  else if(d.niche){s.other='';$('#other').value='';choose(d.niche)}
+  else if(d.idea){s.idea=+d.idea;s.own='';$('#own').value='';press('idea',s.idea);$('.mineidea').classList.remove('on');$('#go').disabled=false}
+  else if('open'in d){s.open=!s.open;paint();if(s.open&&innerWidth<=560)scrollTo(0,0);$('#scr [data-open]').focus({preventScroll:true})}
+  else if(d.look){s.look=+d.look;paint();$(`[data-look="${s.look}"]`).focus({preventScroll:true})}
+  else if('book'in d){$('#sent').hidden=false;location.href=mail()}
+  else for(const k of['color','icon','day','time'])if(d[k]){s[k]=d[k];press(k,d[k]);if(k==='color'){$('#custom').value=d[k];paintIcons()}paint()}
+});
+$('#main').addEventListener('input',e=>{
+  const t=e.target,k=t.id;
+  if(k==='other'){s.other=t.value;choose(t.value.trim()?'other':'')}
+  else if(k==='own'){s.own=t.value;s.idea=-1;press('idea',-1);$('.mineidea').classList.toggle('on',!!t.value.trim());$('#go').disabled=!t.value.trim()}
+  else if(k==='custom'){s.color=t.value;press('color',s.color);paintIcons()}
+  else if(['views','posts','price'].includes(k))s[k]=+t.value;
+  else if(k in s)s[k]=t.value;
+  if(k==='name')paintIcons();
+  paint();
+});
+$('#main').addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  if(e.target.id==='own'&&s.own.trim()||e.target.id==='other'&&s.other.trim())go(1);
+  else if(e.target.id==='name')e.target.blur();
+});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>s);
+const linked=()=>{const k=location.hash.slice(1).toLowerCase();return NICHES[k]?k:''};
+const start=d=>{if(d?.v===3)Object.assign(s,d);else s=fresh(linked());draw()};
+addEventListener('hashchange',()=>{s=fresh(linked());draw(true)});
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
 </body>
 </html>

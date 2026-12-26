@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prints today's US App Store ratings for the numbers in src/content.json. It changes nothing: copy them over by hand."""
+"""Prints today's US App Store ratings for our 20 apps. It changes nothing."""
 import json, urllib.request
 IDS = "1275945156 6742150522 1475886222 1525049175 1572645997 1602078972 1605491632 1615753081 342606477 6444313157 6450754039 6452725987 6467666216 6476044149 6478636110 6738170410 6738170494 6822074718 6746220284 6824291797".split()
 rows = json.load(urllib.request.urlopen("https://itunes.apple.com/lookup?country=us&id=" + ",".join(IDS)))["results"]
