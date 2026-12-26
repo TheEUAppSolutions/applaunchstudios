@@ -34,10 +34,10 @@
   ],
   "_team": "photo: a 4:5 file in src/assets/team/. Without one the card shows an initial.",
   "team": [
-    {"name":"Hardeep","role":"Partnerships","line":"Your main contact, from the first call onwards.","photo":""},
-    {"name":"Paul","role":"Marketing","line":"Plans, makes and runs the ads that bring people to your app.","photo":""},
-    {"name":"Hazem","role":"Growth hacker","line":"Tests prices, paywalls and store pages to turn downloads into subscribers.","photo":""},
-    {"name":"Evandro","role":"Developer","line":"Builds your app and keeps it running, from the first version to every update.","photo":""}
+    {"name":"Hardeep","role":"Head of Partnerships","line":"Your main contact, from the first call onwards.","photo":""},
+    {"name":"Paul","role":"Marketing Director","line":"Plans, makes and runs the ads that bring people to your app.","photo":""},
+    {"name":"Hazem","role":"Chief Executive Officer","line":"Tests prices, paywalls and store pages to turn downloads into subscribers.","photo":""},
+    {"name":"Evandro","role":"Chief Technology Officer","line":"Builds your app and keeps it running, from the first version to every update.","photo":""}
   ],
   "faq": [
     ["What do I have to do?","Post about the app and be its founder. We handle the rest."],
