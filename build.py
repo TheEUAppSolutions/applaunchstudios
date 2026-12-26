@@ -157,7 +157,22 @@ def head(path, title, desc):
     return "\n".join(out + ["</head>"])
 
 
+# ---- /start/: the creator funnel. A page of its own, with its own look, kept out of search engines.
+START_TITLE, START_DESC = "Let’s build an app for your audience", "Pick a niche, sketch your app and see what it could earn. Takes about two minutes."
+start = {
+    "start_head": "\n".join([f'<meta name="description" content="{e(START_DESC)}">', f'<meta property="og:title" content="{e(START_TITLE)}">',
+        f'<meta property="og:description" content="{e(START_DESC)}">', '<meta property="og:type" content="website">',
+        f'<meta property="og:url" content="{BASE}/start/">', f'<meta property="og:image" content="{BASE}/assets/og.png">',
+        '<meta name="twitter:card" content="summary_large_image">', f'<link rel="icon" href="{PREFIX}/assets/favicon.svg" type="image/svg+xml">',
+        f'<link rel="apple-touch-icon" href="{PREFIX}/assets/touch-icon.png">']),
+    "start_footer": f'© 2026 {e(site["name"])}' + ("" if DRAFT else f' · <a href="{PREFIX}/privacy/">Privacy</a>'),
+    "start_booking": json.dumps({"calendly": site["calendly_url"], "email": site["contact_email"]}),
+}
+
 shutil.rmtree(OUT, ignore_errors=True)
+shutil.copytree(SRC / "start", OUT / "start", ignore=shutil.ignore_patterns(".DS_Store"))
+page = re.sub(r"\{\{(start_\w+)\}\}", lambda m: start[m[1]], (SRC / "start/index.html").read_text())
+(OUT / "start/index.html").write_text(page)
 shutil.copytree(SRC / "assets", OUT / "assets")
 (OUT / "assets/site.css").write_text(css)
 (OUT / "assets/site.js").write_text(js)
