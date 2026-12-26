@@ -10,7 +10,7 @@
     {"n":"10","l":"App Store categories"},
     {"n":"4.4","l":"average App Store rating"}
   ],
-  "niches": ["Fitness","Cooking","Music","Languages","Personal finance","Parenting","Gaming","Beauty","Travel","Education"],
+  "niches": [["💪","Fitness"],["🍳","Cooking"],["🎸","Music"],["🌍","Languages"],["💰","Personal finance"],["👶","Parenting"],["🎮","Gaming"],["💄","Beauty"],["✈️","Travel"],["🎓","Education"]],
   "cases": [
     {"name":"Stem Split","cat":"AI music","r":"4.5 stars · 1,500+ ratings","id":6742150522,"img":"stem-split.webp","w":640,"h":1302,"bg":"#020914","fit":"low",
      "d":"Drop in any song and our AI splits it into vocals, drums, bass and more in seconds. Built for musicians, producers and karaoke fans who want to practise, remix or sing along."},

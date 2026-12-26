@@ -31,6 +31,7 @@ python3 build.py             # docs/: the real one. Refuses while src/site.json 
 - **Cases:** add one to `cases`. The screen should be a full iPhone screenshot, about 640 wide. `"fit":"low"` is for one
   cut off below the status bar. Keep at least five: the row shows two on each
   side of the front one, running off the edges.
+- **Hiding a section:** put it in an HTML comment in `src/`. Comments never reach the published page.
 - **How it works** is pinned while you scroll from 1100 × 660 up. On smaller windows, or with reduced motion, it is a list.
 
 ## Hosting

@@ -53,6 +53,7 @@ h1{max-width:1180px;margin-inline:auto;font-size:clamp(46px,7.6vw,120px);line-he
 .marq{display:flex;width:max-content;animation:mq 38s linear infinite}
 .niches:hover .marq{animation-play-state:paused}
 .marq ul{display:flex;gap:56px;padding-right:56px;white-space:nowrap;font-size:22px;font-weight:500;color:var(--body)}
+.marq li span{margin-right:.45em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* numbers */
@@ -349,8 +350,9 @@ iframe.cal{height:700px;padding:0}
   .book{border-radius:26px}
   .cal{padding:14px;flex-basis:100%}
 }
-@media(max-width:380px){.logo{font-size:15px;gap:6px}.pill{padding-left:12px}.top .btn{padding-inline:13px}h1{font-size:41px}.manifesto h2{font-size:44px}}
-@media(max-width:350px){.top{padding-inline:8px;gap:6px}.pill{padding-left:10px;gap:0}.top .btn{padding-inline:10px;font-size:13px}.logo{font-size:14px}}
+@media(max-width:420px){.top{padding-inline:12px;gap:8px}.logo{font-size:14.5px;gap:6px}.pill{padding-left:12px}.top .btn{padding-inline:12px;font-size:13px}}
+@media(max-width:380px){h1{font-size:41px}.manifesto h2{font-size:44px}}
+@media(max-width:350px){.top{padding-inline:8px;gap:6px}.pill{padding-left:10px;gap:0}.top .btn{padding-inline:8px;font-size:12.5px}.logo{font-size:13px;gap:5px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}

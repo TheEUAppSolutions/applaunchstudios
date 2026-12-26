@@ -85,7 +85,7 @@ COLS = ("On your own with AI", "With us")
 n = len(data["cases"])
 
 parts = {
-    "niches": "".join(f"<li>{e(x)}</li>" for x in data["niches"]),
+    "niches": "".join(f'<li><span aria-hidden="true">{x[0]}</span>{e(x[1])}</li>' for x in data["niches"]),
     "icons": "".join(f'<img src="/assets/icons/{i}.webp" width="144" height="144" alt="">' for i in ("time-warp", "radio", "watch-faces", "resume")),
     "stats": "".join(map(stat, data["stats"])),
     "phones": "".join(phone(i, c) for i, c in enumerate(data["cases"])),
@@ -106,13 +106,13 @@ parts = {
 nav = "".join(f'<a href="/{h}">{t}</a>' for h, t in links)
 parts["header"] = (f'<header class="top"><div class="pill"><a class="logo" href="/" aria-label="{e(site["name"])}, home">app {STAR} launch studios</a>'
                    f'<nav aria-label="Main">{nav}</nav><details class="menu"><summary aria-label="Menu">{ICON("M4 8h16M4 16h16")}</summary><nav aria-label="Menu">{nav}</nav></details></div>'
-                   '<a class="btn" href="/#book">Book a call</a></header>')
+                   '<a class="btn" href="/#book">Let’s partner up</a></header>')
 # legal_registration is for a company: "Registered in England and Wales, company number 12345678". UK companies have to
 # show it, with the registered office, on their website. Leave it empty if a person runs the site.
 registration = f' {e(site["legal_registration"])}.' if site["legal_registration"] else ""
 legal_line = f'{e(site["name"])} is run by {parts["legal_name"]}.{registration} {parts["legal_address"]}'
 parts["footer"] = ('<footer class="dark foot"><div><nav aria-label="Footer">'
-                   + "".join(f'<a href="/{h}">{t}</a>' for h, t in links[2:]) + '<a href="/#book">Book a call</a>'
+                   + "".join(f'<a href="/{h}">{t}</a>' for h, t in links[2:]) + '<a href="/#book">Let’s partner up</a>'
                    + ("" if DRAFT else '<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>')
                    + f'</nav><span class="mono">© 2026 {e(site["name"])}</span>'
                    + ("" if DRAFT else f'<p class="legal">{legal_line}</p>') + f'</div><div class="word" aria-hidden="true">app{STAR}launch</div></footer>')
@@ -167,7 +167,7 @@ shutil.copytree(SRC / "assets", OUT / "assets")
 
 for name, (path, title, desc) in PAGES.items():
     values = {**parts, "head": head(path, title, desc), "version": version}
-    text = re.sub(r"\{\{(\w+)\}\}", lambda m: values.get(m[1], m[0]), (SRC / name).read_text())
+    text = re.sub(r"\{\{(\w+)\}\}", lambda m: values.get(m[1], m[0]), re.sub(r"<!--.*?-->\n?", "", (SRC / name).read_text(), flags=re.S))  # comments stay out of the published page
     left = re.findall(r"\{\{\w+\}\}", text)
     if left:
         sys.exit(f"{name}: unknown placeholders {left}")
