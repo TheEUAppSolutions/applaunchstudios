@@ -20,7 +20,7 @@ NAME = e(site["name"])
 
 # ---- what still has to come from a person
 missing = [label for key, label in [
-    ("calendly_url", "Calendly link"), ("contact_email", "contact email"),
+    ("cal_link", "Cal.com link"), ("contact_email", "contact email"),
     ("legal_name", "who runs the site"), ("legal_address", "their address")] if not site[key]]
 if missing and not PREVIEW and not DRAFT:
     sys.exit("Not ready to publish. Still missing in src/site.json: " + ", ".join(missing))
@@ -57,7 +57,7 @@ footer = f"© 2026 {NAME}" + ("" if DRAFT else ' · <a href="/privacy/">Privacy<
 parts = {
     "home_head": "\n".join([f"<title>{e(TITLE)} | {NAME}</title>", *([HIDDEN] if PREVIEW or DRAFT else []), social("/", TITLE, DESC), ICONS]),
     "social": social("/", TITLE, DESC),
-    "booking": json.dumps({"calendly": site["calendly_url"], "email": site["contact_email"]}),
+    "booking": json.dumps({"cal": site["cal_link"], "email": site["contact_email"]}),
     "appicon": "appicon.js?v=" + version((SRC / "home/appicon.js").read_text()),
     "home_footer": footer,
     "header": f'<header><a class="logo" href="/" aria-label="{NAME}, home">app <i>✦</i> launch studios</a></header>',

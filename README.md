@@ -9,7 +9,7 @@ It replaced the longer home page on 26 December 2026. That page is in the histor
 src/home/             the home page and its pictures, copied to the root of the site
 src/start.html        /start/, the funnel's first address: forwards to the home page and keeps #photo and the others
 src/404.html, privacy.html, terms.html, pages.css
-src/site.json         Calendly link, contact email, who runs the site
+src/site.json         Cal.com link, contact email, who runs the site
 src/assets/           share image and touch icon, drawn by tools/make_images.py
 tools/ratings.py      today's App Store ratings of our 20 apps
 docs/                 GENERATED, what gets published. Don't edit by hand.
@@ -28,9 +28,9 @@ python3 build.py             # docs/: the real one. Refuses while src/site.json 
 
 ## In src/home/index.html
 
-- **Booking** follows `calendly_url` in `site.json`. Without it, the button opens an email to us with the time, channel
-  and app details. With it, Calendly is embedded, and the app details are filled into its **second** question. In
-  Calendly, make question 1 "Link to your channel" and question 2 "About your app" (several lines).
+- **Booking** is the Cal.com page named in `cal_link` in `site.json`, embedded at the last step. The app details go into
+  its "Additional notes" box. The event's own title and description are hidden (`hideEventTypeDetails`), because they
+  speak to people who already have an app. Opening hours and questions are changed in Cal.com.
 - **Team photos:** the third slot of each entry in `TEAM`, for example `'team/paul.jpg'`: square, 120 px or more.
 - **Niches, ideas and app revenue:** `NICHES` and `APPS`. The revenue is an estimate from 30 November 2026.
 - **Calculator:** `RATE`, `START` and `DIALS`.

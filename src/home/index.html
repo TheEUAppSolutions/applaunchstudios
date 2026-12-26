@@ -120,22 +120,20 @@ fieldset{margin-top:22px}legend{font-weight:600;margin-bottom:10px}
 
 .earn h2{margin-bottom:20px}
 /* 6 */
-.end{background:#fff;border-radius:22px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-top:18px;overflow:hidden}
+.end{background:#fff;border-radius:22px;margin-top:18px;overflow:hidden}
 .end h3{font-size:16px;letter-spacing:-.015em}.end p,.end li{font-size:15px;line-height:1.4;color:var(--body)}.end p b{color:var(--ink);font-weight:600}
-.sm>div{padding:16px 24px;border-top:1px solid var(--edge)}.sm>div:first-child{border-top:0}
+.sm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sm>div{padding:16px 24px;border-top:1px solid var(--edge)}.sm>:nth-child(-n+2){border-top:0}.sm>:nth-child(even){border-left:1px solid var(--edge)}
 .who{display:flex;align-items:center;gap:14px}.who .ai{width:56px;flex:none}.who>div{flex:1}.who h3{font-size:20px;overflow-wrap:anywhere}
 .nums{display:flex;gap:10px 28px;margin-top:12px}.nums b{display:block;font-size:26px;font-weight:600;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}.nums span{font-size:14px;color:var(--mute)}
 .duty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}.duty ul,.team{margin-top:5px}.duty li{padding-left:16px;position:relative}.duty li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
 .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.end .team{margin-top:10px}.team li{display:flex;align-items:center;gap:10px;line-height:1.3}.face{width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden;background:var(--tint);object-fit:cover}.face svg{display:block;fill:#9DB0EE}.sm h4{font-size:15px;font-weight:600;color:var(--ink);margin:12px 0 0}.team b{color:var(--ink);font-weight:600}
 .ours{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px}.ours span{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--body)}.ours img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px #1111131a}
-.book{padding:20px 24px;background:var(--tint)}.book h3{font-size:22px}.book fieldset,.book .f{margin-top:13px}.book legend,.book label{font-size:15px;margin-bottom:6px}.book .txt{min-height:44px;margin-top:4px;padding:8px 12px;border-color:#C5CEEA}
-.book .chips{gap:6px}.book .chips button{background:#fff;border-color:#C5CEEA;padding:6px 11px;font-size:15px}.book .chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
-.book .btn{width:100%;margin-top:16px}.book iframe{display:block;width:100%;height:700px;margin-top:14px;border:0;border-radius:14px;background:#fff}#sent b{color:var(--ink);overflow-wrap:anywhere}.book .btn:disabled{background:#CBD5F5;color:#3F4869}.jump{display:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid var(--edge);border-radius:11px;min-height:44px;padding:9px 15px;font-size:16px}.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.book{padding:20px 24px;background:var(--tint)}.book h3{font-size:22px}
+#cal{min-height:640px;margin-top:14px;overflow:auto;border-radius:14px;background:#fff}.book .fine a{color:var(--ink)}.jump{display:none}
 .f{margin-top:16px}
 footer a{color:inherit}footer{padding:10px 16px 16px;text-align:center;font-size:13px;color:var(--mute)}
 
-@media(max-width:860px){.two,.end{grid-template-columns:minmax(0,1fr)}.step{align-self:start}.earn .real{order:-1}.earn .crop{height:236px}.lead{font-size:16px}.design{--u:6.200px;gap:0}.design>div:first-child{display:contents}.design h2{order:0}.design .peek{order:2;margin-block:28px 6px}.design .f,.design fieldset,.design .sketch,.design .btn{order:3}}
+@media(max-width:860px){.two,.sm{grid-template-columns:minmax(0,1fr)}.sm>:nth-child(n+2){border:solid var(--edge);border-width:1px 0 0}.step{align-self:start}.earn .real{order:-1}.earn .crop{height:236px}.lead{font-size:16px}.design{--u:6.200px;gap:0}.design>div:first-child{display:contents}.design h2{order:0}.design .peek{order:2;margin-block:28px 6px}.design .f,.design fieldset,.design .sketch,.design .btn{order:3}}
 @media(max-width:560px){
  .top{gap:10px}.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.apps li{grid-template-columns:minmax(0,1fr);gap:9px;padding:14px;align-content:start}.apps img{width:44px;height:44px;border-radius:11px}.apps strong{font-size:24px}
  .sm>div,.book{padding:16px 18px}.jump{display:block;text-align:center;text-decoration:none}.nums{gap:20px}.duty{gap:14px}.ours{gap:24px}.ours span{flex-direction:column;gap:5px;font-size:14px}.ours img{width:44px;height:44px;border-radius:11px}
@@ -171,8 +169,7 @@ footer a{color:inherit}footer{padding:10px 16px 16px;text-align:center;font-size
  .real>div:first-child{font-size:15px;line-height:1.3}.real strong{font-size:42px;margin:3px 0 4px}.real #sb{font-size:14px;line-height:1.3}.earn .crop{height:104px;margin-top:10px}
  .earn .dial{margin-top:8px;padding:10px 16px 0}.dial .tip{margin-top:-6px;padding-bottom:9px}.earn .dial:has(#views){margin-top:16px}.dial label{font-size:15px}.dial input{margin-top:0}
  .end{margin-top:14px;border-radius:18px}.team{grid-template-columns:minmax(0,1fr);gap:9px}.duty{grid-template-columns:repeat(2,minmax(0,1fr))}.nums span{display:block;line-height:1.3;margin-top:2px}
- .book{scroll-margin-top:12px}.book .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.book .chips button{padding:5px 0;min-height:48px;line-height:1.25}.book .chips span{display:block}
- .book .txt{min-height:48px}.book .btn{min-height:54px;font-size:17px}
+ .book{scroll-margin-top:12px}
 }
 /* Short phones and landscape: nothing pinned at the top */
 @media(max-width:560px) and (max-height:560px){.peek,.earn .real{position:static}}
@@ -186,7 +183,7 @@ footer a{color:inherit}footer{padding:10px 16px 16px;text-align:center;font-size
 <script src="{{appicon}}"></script>
 <script>
 {
-/* From src/site.json, filled in by build.py. With a Calendly link the call is booked there; without one it becomes an email to us. */
+/* From src/site.json, filled in by build.py: the Cal.com page calls are booked on, and our email */
 const BOOKING={{booking}};
 /* ---------- Everything that changes per niche lives here ---------- */
 const APPS={Lightroom:['878783582','$2.8M'],Tezza:['1393061654','$1.1M'],VSCO:['588013838','$1.0M'],Prequel:['1325756279','$790K'],WayShot:['6749303003','$586K','Aug 2025'],Esti:['6457366208','$444K'],ism:['1580668065','$181K'],Unscripted:['1438843099','$77K'],CamGuru:['1528976296','$64K'],Halide:['885697368','$57K'],Pecra:['6757448890','$53K','Jan 2026'],Empose:['6799978162','$50K','Aug 2026'],
@@ -237,18 +234,13 @@ const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=n=>Math.round(n).toLocaleString('en-US');
 const pick=k=>({niche:k,idea:-1,own:'',name:'',icon:NICHES[k]?.icons[0]||'Sparkle',look:1,...START});
-const fresh=(k='')=>({v:3,at:k?'intro':'home',direct:!!k,other:'',color:COLORS[0][1],open:false,who:'',link:'',day:'',time:'',...pick(k)});
+const fresh=(k='')=>({v:3,at:k?'intro':'home',direct:!!k,other:'',color:COLORS[0][1],open:false,...pick(k)});
 let s=fresh();
 
 function earn(){
   const add=s.views*s.posts/100*RATE.download*RATE.subscribe;let subs=0;
   for(let i=0;i<12;i++)subs=subs*(1-RATE.cancel)+add;
   return{subs,gross:subs*s.price,income:subs*s.price*(1-RATE.store)};
-}
-function days(){
-  const out=[],d=new Date();
-  while(out.length<5){d.setDate(d.getDate()+1);if(d.getDay()%6)out.push(d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}
-  return out;
 }
 /* name, title, photo: put a file path in the third slot to replace the placeholder */
 const TEAM=[['Hardeep','Head of Partnerships',''],['Paul','Marketing Director',''],['Hazem','Chief Executive Officer',''],['Evandro','Chief Technology Officer','']];
@@ -261,13 +253,9 @@ function share(){
 const ideaName=()=>s.idea<0?(s.own.trim()||(s.niche==='other'?s.other.trim():'Your idea')):N().ideas[s.idea][0];
 /* what we want to know before the call */
 const details=()=>[['Niche',s.niche==='other'?s.other.trim():N().label],['App idea',ideaName()],['App name',s.name.trim()||'Not chosen yet'],['Views a month',num(s.views)],['Posts that mention the app',s.posts+'%'],['Price a month','$'+s.price.toFixed(2)],['Estimated monthly income','$'+num(earn().income)]].map(x=>x.join(': ')).join('\n');
-/* Calendly's questions, in this order: 1 link to your channel, 2 about your app */
-const calendly=()=>{const u=new URL(BOOKING.calendly);u.searchParams.set('embed_type','Inline');u.searchParams.set('embed_domain',location.hostname);u.searchParams.set('a2',details());return u.href.replace(/\+/g,'%20')};
-const mail=()=>{const when=`${s.day} at ${s.time}, UK time`;return`mailto:${BOOKING.email}?subject=${encodeURIComponent('Book a call: '+when)}&body=${encodeURIComponent(`Hi,\n\nI'd like to book a call on ${when}.\n\nName: ${s.who.trim()}\nChannel: ${s.link.trim()}\n\n${details()}`)}`};
 const appName=()=>s.name.trim()||'Your app';
 const on=c=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return r*.299+g*.587+b*.114>165?'#111113':'#FFFFFF'};
 const glyph=(k=s.icon)=>appIcon(k,s.color,[...appName()][0].toUpperCase());
-const chips=(name,list)=>`<div class="chips">${list.map(x=>`<button type="button" data-${name}="${esc(x)}" aria-pressed="${x===s[name]}">${esc(x).replace(/^([A-Z][a-z]+),? /,"<span>$1</span> ")}</button>`).join('')}</div>`;
 
 /* ---------- iPhone ---------- */
 const stat=`<div class="stat"><b>9:41</b><svg viewBox="0 0 68 12"><rect y="7.500" width="3" height="4.500" rx="1"/><rect x="4.700" y="5" width="3" height="7" rx="1"/><rect x="9.400" y="2.500" width="3" height="9.500" rx="1"/><rect x="14.100" width="3" height="12" rx="1"/><path d="M29.500 2.300c2.700 0 5.100 1 6.900 2.800l1.200-1.300a11.600 11.600 0 0 0-16.200 0l1.200 1.300a9.900 9.900 0 0 1 6.900-2.800Zm0 3.700c1.700 0 3.200.6 4.300 1.700L35 6.400a8 8 0 0 0-11 0l1.200 1.300A6.200 6.200 0 0 1 29.500 6Zm0 3.600-2 1.100 2 2 2-2Z"/><rect x="42.500" y=".5" width="22" height="11" rx="3.500" fill="none" stroke="currentColor" opacity=".45"/><rect x="44" y="2" width="19" height="8" rx="2.200"/><rect x="65.500" y="4" width="1.500" height="4" rx=".7" opacity=".5"/></svg></div><div class="isl"></div>`;
@@ -309,17 +297,31 @@ const view={
    <div><h3>The market</h3><p>${N()?`You'd compete in a market worth <b>${N().total} a month</b>. You'd need <b>${share()[0]}</b> of it. ${share()[1]}`:`We don't have numbers for <b>${esc(s.other.trim())}</b> here yet. On the call, we'll look at the apps in your niche and share a few ideas for your audience.`}</p></div>
    <div class="duty"><div><h3>What you do</h3><ul><li>Share your ideas and style</li><li>Try the app before launch</li><li>Post about it</li></ul></div><div><h3>What we do</h3><ul><li>Design and build the app</li><li>Launch it on both app stores</li><li>Run support, updates and ads</li></ul></div></div>
    <div><h3>Who we are</h3><p>We've launched <b>20+ apps</b> with <b>8.5M+ downloads</b> and <b>285K+ people</b> using them every month.</p><ul class="team">${TEAM.map(([n,t,p])=>`<li>${p?`<img class="face" src="${p}" alt="">`:'<span class="face"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15.500" r="6.500"/><path d="M7 38c0-8 5.500-13 13-13s13 5 13 13z"/></svg></span>'}<span><b>${n}</b><br>${t}</span></li>`).join('')}</ul><h4>Some of our apps</h4><div class="ours">${OURS.map(([id,n])=>`<span><img src="ours/${id}.jpg" alt="">${n}</span>`).join('')}</div></div></div>
-  <div class="book" id="book"><h3>Book a call</h3><p>30 minutes on Google Meet, free.</p>${BOOKING.calendly?`<iframe src="${esc(calendly())}" title="Choose a time for your call"></iframe>`:`<fieldset><legend>Day</legend>${chips('day',days())}</fieldset><fieldset><legend>Time (UK)</legend>${chips('time',['10:00','12:00','15:00','17:00','19:00'])}</fieldset><div class="f"><label for="who">Your name</label><input class="txt" id="who" autocomplete="name" value="${esc(s.who)}"></div><div class="f"><label for="link">Link to your channel</label><input class="txt" id="link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="instagram.com/you" value="${esc(s.link)}"></div><button class="btn" id="bk" data-book></button><p class="fine">This opens an email to us with your app in it. Send it, and we’ll reply to confirm.</p><p class="fine" id="sent" role="status" hidden>No email opened? Write to <b>${esc(BOOKING.email)}</b> with the time you’d like and a link to your channel.</p>`}</div></div><p class="fine">Earnings are an estimate, after store fees and before our split.${N()?` The market is ${N().what}, US iPhone, estimated from one day of App Store chart data (30 November 2026).`:''}</p></section>`}
+  <div class="book" id="book"><h3>Book a call</h3><p>30 minutes by video, free. Times are in your time zone (${esc(Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g,' '))}).</p><div id="cal"></div><p class="fine">Calendar not loading? Write to <a href="mailto:${esc(BOOKING.email)}">${esc(BOOKING.email)}</a> with a link to your channel.</p></div></div><p class="fine">Earnings are an estimate, after store fees and before our split.${N()?` The market is ${N().what}, US iPhone, estimated from one day of App Store chart data (30 November 2026).`:''}</p></section>`}
 };
 
 function paintIcons(){$('#gl').innerHTML=N().icons.map(k=>`<button type="button" data-icon="${k}" aria-label="${k} icon" aria-pressed="${k===s.icon}">${glyph(k)}</button>`).join('')}
 function paint(){
   if(s.at==='design'){$('#scr').innerHTML=s.open?inside():home(false);$('.peek').classList.toggle('open',s.open)}
-  if($('#bk')){const ok=s.day&&s.time&&s.who.trim()&&s.link.trim();$('#bk').disabled=!ok;$('#bk').textContent=ok?`Ask for ${s.day}, ${s.time}`:!(s.day&&s.time)?'Pick a day and time':'Add your name and channel'}
   if($('#mrr')){const e=earn();
     $('#o-views').textContent=num(s.views);$('#o-posts').textContent=s.posts+'%';$('#o-price').textContent='$'+s.price.toFixed(2);
     for(const[k,,a,b]of DIALS)$('#'+k).style.setProperty('--p',`calc(20px + (100% - 40px) * ${(s[k]-a)/(b-a)})`);
     $('#mrr').textContent='$'+num(e.income);$('#sb').innerHTML=`From ${num(e.subs)} subscribers, <span class="wide">after store fees and </span>before our split`;$('#nt').textContent=`$${num(e.income/30)} earned today`}
+}
+/* Cal.com's own embed code. It only loads when someone reaches the booking step. */
+function calendar(){
+  if(!window.Cal){
+    const p=(a,x)=>a.q.push(x);
+    window.Cal=function(...x){const c=window.Cal;
+      if(!c.loaded){c.ns={};c.q=c.q||[];document.head.appendChild(document.createElement('script')).src='https://app.cal.com/embed/embed.js';c.loaded=true}
+      if(x[0]==='init'){const api=(...y)=>p(api,y);api.q=api.q||[];c.ns[x[1]]=c.ns[x[1]]||api;p(c.ns[x[1]],x);p(c,['initNamespace',x[1]]);return}
+      p(c,x)};
+    Cal('init','call',{origin:'https://app.cal.com'});
+  }
+  /* notes fills Cal.com's "Additional notes" box, so we get the app with the booking */
+  Cal.ns.call('inline',{elementOrSelector:'#cal',calLink:BOOKING.cal,config:{layout:'month_view',theme:'light',notes:`Link to my channel: \n\n${details()}`}});
+  /* hidden: the event's own title and description, which are written for people who already have an app */
+  Cal.ns.call('ui',{theme:'light',layout:'month_view',hideEventTypeDetails:true});
 }
 let seen;
 function draw(move){
@@ -332,6 +334,7 @@ function draw(move){
   $('#prog').setAttribute('aria-label',`Step ${k+1} of ${steps.length}`);
   if($('#gl'))paintIcons();
   if(s.at==='earn')$('#scr').classList.add('withnote');
+  if(s.at==='book')calendar();
   paint();
   if($('.jump')){seen=new IntersectionObserver(([x])=>$('.jump')?.classList.toggle('off',x.isIntersecting||x.boundingClientRect.top<0),{rootMargin:'0px 0px -120px'});seen.observe($('#book'))}
   if(move){scrollTo(0,0);$('#main h1,#main h2').focus({preventScroll:true})}
@@ -349,8 +352,7 @@ $('#main').addEventListener('click',e=>{
   else if(d.idea){s.idea=+d.idea;s.own='';$('#own').value='';press('idea',s.idea);$('.mineidea').classList.remove('on');$('#go').disabled=false}
   else if('open'in d){s.open=!s.open;paint();if(s.open&&innerWidth<=560)scrollTo(0,0);$('#scr [data-open]').focus({preventScroll:true})}
   else if(d.look){s.look=+d.look;paint();$(`[data-look="${s.look}"]`).focus({preventScroll:true})}
-  else if('book'in d){$('#sent').hidden=false;location.href=mail()}
-  else for(const k of['color','icon','day','time'])if(d[k]){s[k]=d[k];press(k,d[k]);if(k==='color'){$('#custom').value=d[k];paintIcons()}paint()}
+  else for(const k of['color','icon'])if(d[k]){s[k]=d[k];press(k,d[k]);if(k==='color'){$('#custom').value=d[k];paintIcons()}paint()}
 });
 $('#main').addEventListener('input',e=>{
   const t=e.target,k=t.id;
